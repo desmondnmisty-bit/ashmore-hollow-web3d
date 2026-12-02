@@ -64,7 +64,7 @@ async function boot() {
   const playerModelFor = (id) => (id === 'five' ? 'AH_CAST_five.glb' : 'AH_CAST_flower.glb');
   let startPromise = null;
   const buildingsReady = world.loadBuildings();
-  audio.loadMusic().then(() => audio.setMusicMode(ui.title ? 'menu' : 'calm')).catch((e) => console.warn('music', e));
+  audio.loadMusic().then(() => audio.setMusicMode(ui.title ? 'title' : 'calm')).catch((e) => console.warn('music', e));
   steps.register(player, true);
 
   // ---- NPC roster (ids -> display names through DisplayNames; Racy = macy, Kapone = capone)

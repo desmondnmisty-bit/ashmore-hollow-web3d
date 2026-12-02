@@ -27,12 +27,52 @@ await ev(() => { const i = document.querySelector('.screen.title input[type=rang
 ok(await ev(() => localStorage.getItem('ah.audio.masterVolume')) === '0.37', 'rule1: master volume persisted to localStorage');
 await shot('00_title');
 
+// ---------------------------------------------------------------- town theme (Suno "ASHMORE HOLLOW") on the title: intro + loop
+await page.waitForFunction(() => window.__AH.audio.musicName === 'town_theme_loop', null, { timeout: 30000 }).catch(() => {});
+const tt = await ev(async () => {
+  const A = window.__AH, a = A.audio, m = a.mgr, e = m._entry('town_theme_loop'), L = a.cfg.townThemeLoop, src = m._music?.src;
+  // render the loop in an OfflineAudioContext past the wrap point and inspect the wrap
+  const sr = e.buffer.sampleRate, off = new OfflineAudioContext(2, Math.round(sr * 20), sr), s = off.createBufferSource();
+  s.buffer = e.buffer; s.loop = true; s.loopStart = L.loopStart; s.loopEnd = L.loopEnd; s.connect(off.destination); s.start(0);
+  const r = (await off.startRendering()).getChannelData(0);
+  const w = Math.round(L.loopEnd * sr);                         // wrap sample
+  const orig = e.buffer.getChannelData(0), a0 = Math.round(L.loopStart * sr);
+  let maxd = 0, p99 = []; for (let i = w - 4000; i < w + 4000; i++) { const d = Math.abs(r[i + 1] - r[i]); p99.push(d); if (Math.abs(i - w) < 8) maxd = Math.max(maxd, d); }
+  p99.sort((x, y) => x - y);
+  let err = 0; for (let i = 0; i < 2000; i++) err = Math.max(err, Math.abs(r[w + i] - orig[a0 + i]));   // after the wrap the output IS the loop head
+  const rms = (x0) => { let q = 0; for (let i = 0; i < 2400; i++) q += r[x0 + i] ** 2; return 10 * Math.log10(q / 2400); };
+  return { loaded: a.loaded.has('town_theme_loop'), name: a.musicName, mode: a._mode, loop: src?.loop, ls: src?.loopStart, le: src?.loopEnd, dur: e.buffer.duration,
+    busDb: a.musicBusDb, seam: maxd, p99: p99[Math.floor(p99.length * 0.99)], wrapErr: err, dRms: Math.abs(rms(w - 2400) - rms(w)), dur2: e.buffer.length / sr };
+});
+ok(tt.loaded && tt.name === 'town_theme_loop', 'town theme: title screen plays the theme loop track', `${tt.name}/${tt.mode}`);
+ok(tt.loop === true && Math.abs(tt.ls - 6.582) < 1e-3 && Math.abs(tt.le - 15.038) < 1e-3 && tt.dur >= tt.le + 0.2, 'town theme: intro + body loop points set on the live source (6.582 -> 15.038 s)', `${tt.ls}..${tt.le} / ${tt.dur.toFixed(3)} s`);
+ok(Math.abs(tt.busDb + 18) < 0.01, 'town theme: music bus still -18 dB while the theme plays', tt.busDb.toFixed(3));
+ok(tt.wrapErr < 1e-4 && tt.seam <= Math.max(tt.p99 * 2, 0.02) && tt.dRms < 1.5, 'town theme: loop wrap is seamless (output after the wrap == loop head, no click, level steady)', `wrapErr ${tt.wrapErr.toExponential(1)} seam ${tt.seam.toFixed(4)} vs p99 ${tt.p99.toFixed(4)} dRms ${tt.dRms.toFixed(2)} dB`);
+
 // Start the game
 await page.click('text=Play');
 await page.waitForFunction(() => window.__AH.npcsReady && window.__AH.buildingsReady, null, { timeout: 90000 });
 await sleep(1200);
 ok(await ev(() => window.__AH.audio.context.state) === 'running', 'audio context running after first gesture');
 await shot('01_town');
+
+// ---------------------------------------------------------------- town theme in the town: full arc once, bus level + ducking intact
+await page.waitForFunction(() => window.__AH.audio.musicName === 'town_theme', null, { timeout: 30000 }).catch(() => {});
+const th = await ev(async () => {
+  const A = window.__AH, a = A.audio, m = a.mgr, e = m._entry('town_theme'), src = m._music?.src, out = {};
+  out.loaded = a.loaded.has('town_theme'); out.name = a.musicName; out.dur = e.buffer.duration; out.loop = src?.loop; out.busDb = a.musicBusDb;
+  out.sameBuf = src?.buffer === e.buffer; out.trackGain = m._music?.gain.gain.value;
+  a.speechStarted('theme-test'); await new Promise((r) => setTimeout(r, 2200)); out.ducked = a.duckGain; out.busDuring = a.musicBusDb; out.stillTheme = a.musicName;
+  a.speechEnded('theme-test'); await new Promise((r) => setTimeout(r, 3500)); out.restored = a.duckGain;
+  // peak of the decoded theme through the same chain stays below clipping at the bus: file peak * track gain * bus gain
+  let pk = 0; const d = e.buffer.getChannelData(0); for (let i = 0; i < d.length; i += 7) pk = Math.max(pk, Math.abs(d[i]));
+  out.peak = pk; return out;
+});
+ok(th.loaded && th.name === 'town_theme' && th.sameBuf && th.loop === false, 'town theme: after Play the full arc starts first in town and is not looped (rotation crossfades on)', `${th.name} loop=${th.loop}`);
+ok(Math.abs(th.dur - 58.56) < 0.15, 'town theme: full track decoded at its real length (58.56 s with the tail fade)', th.dur.toFixed(3));
+ok(Math.abs(th.busDb + 18) < 0.01 && Math.abs(th.busDuring + 18) < 0.01 && th.trackGain <= 0.5, 'town theme: music bus -18 dB, track level under the bus (-10 dB)', `${th.busDb.toFixed(2)} dB, track gain ${th.trackGain.toFixed(3)}`);
+ok(Math.abs(th.ducked - Math.pow(10, -9 / 20)) < 0.03 && th.stillTheme === 'town_theme' && Math.abs(th.restored - 1) < 0.02, 'town theme: speech ducks it -9 dB and it comes back, same track keeps playing', `${th.ducked.toFixed(3)} -> ${th.restored.toFixed(3)}`);
+ok(th.peak < 0.9, 'town theme: decoded peak leaves headroom', th.peak.toFixed(3));
 ok(await ev(() => document.querySelectorAll('#menuDrop .ah-volume input').length === 1), 'rule1: slider reachable from the in-game Menu');
 await ev(() => window.__AH.ui.openCard('pause'));
 ok(await ev(() => !!document.querySelector('[data-kind=pause] .ah-volume input')), 'rule1: master volume slider in the pause menu');
@@ -58,7 +98,7 @@ const pitch = await ev(() => {
 ok(pitch.min >= 0.95 - 1e-9 && pitch.max <= 1.05 + 1e-9 && pitch.max - pitch.min > 0.05, 'rule3: repeated SFX pitch varies within +-5 %', `${pitch.min.toFixed(4)}..${pitch.max.toFixed(4)}`);
 
 // ---------------------------------------------------------------- footsteps
-ok(await ev(() => window.__AH.audio.stepNames.every((n) => window.__AH.audio.loaded.has(n)) && window.__AH.audio.stepNames.length === 17), 'footsteps: all 17 oak step clips loaded');
+ok(await ev(() => window.__AH.audio.stepNames.every((n) => window.__AH.audio.loaded.has(n)) && window.__AH.audio.stepNames.length === 22), 'footsteps: all 22 oak step clips loaded (17 original + 5 new take)');
 const walk = await ev(() => {
   const A = window.__AH, { player, steps, input } = A;
   A.npcs.forEach((n) => { n.pos.set(60, 0, 60); }); // park NPCs far away so only the player is sampled
@@ -239,7 +279,7 @@ const door = await ev(() => {
   a.loaded.delete('door'); return { played: !!h, child, silentWhenMissing: a.playAt(A.gate.object, 'door', {}) === null };
 });
 ok(door.played && door.child && door.silentWhenMissing, 'rule7: doors/props use PositionalAudio (slot ready; silent until a door sound is delivered)', JSON.stringify(door));
-ok(await ev(() => window.__AH.audio.cfg.townThemeTrack === '' && !window.__AH.audio.loaded.has('town_theme')), 'town theme: config slot only, nothing invented');
+ok(await ev(() => window.__AH.audio.cfg.townThemeTrack.endsWith('ashmore_hollow_theme_v001') && window.__AH.audio.loaded.has('town_theme') && window.__AH.audio.cfg.doorSound === '' && !window.__AH.audio.loaded.has('door')), 'town theme: slot filled with the delivered track; door slot still empty (nothing invented)');
 
 // ---------------------------------------------------------------- farm
 const farm = await ev(async () => {
@@ -311,7 +351,9 @@ ok(await ev(() => !!document.querySelector('.screen.title button.big')) , 'title
 // Safari/ogg fallback path: force mp3
 const page2 = await browser.newPage(); const logs2 = []; page2.on('console', (m) => { if (m.type() === 'error') logs2.push(m.text()); }); page2.on('pageerror', (e) => logs2.push(e.message));
 await page2.goto(URL_ + '?ext=mp3'); await page2.waitForFunction(() => window.__AH?.ready); await page2.waitForTimeout(2500);
-ok(await page2.evaluate(() => window.__AH.audio.ext === 'mp3' && window.__AH.audio.loaded.has('step17') && window.__AH.audio.loaded.has('ui_open')), 'audio: mp3 fallback set decodes (Safari path)');
+const mp3t = await page2.evaluate(async () => { const a = window.__AH.audio; for (let i = 0; i < 60 && !(a.loaded.has('town_theme') && a.loaded.has('town_theme_loop')); i++) await new Promise((r) => setTimeout(r, 250)); return { full: a.mgr._entry('town_theme').buffer.duration, loop: a.mgr._entry('town_theme_loop').buffer.duration }; });
+ok(Math.abs(mp3t.full - th.dur) < 0.05 && Math.abs(mp3t.loop - tt.dur2) < 0.05, 'town theme: mp3 fallback files decode to the same lengths as ogg (loop points stay valid)', `${mp3t.full.toFixed(3)}/${mp3t.loop.toFixed(3)} vs ${th.dur.toFixed(3)}/${tt.dur2.toFixed(3)}`);
+ok(await page2.evaluate(() => window.__AH.audio.ext === 'mp3' && window.__AH.audio.loaded.has('step22') && window.__AH.audio.loaded.has('ui_open')), 'audio: mp3 fallback set decodes (Safari path)');
 ok(logs2.length === 0, 'mp3 fallback path: zero console errors', logs2.join('|'));
 
 await sleep(500);

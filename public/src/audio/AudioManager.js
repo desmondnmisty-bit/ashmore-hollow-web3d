@@ -524,7 +524,7 @@ export class AudioManager {
 
   /**
    * Start looping background music through duck -> music bus (-18 dB). Cross-fades from the current track.
-   * @param {string} name @param {{fade?:number, loop?:boolean, volume?:number}} [opts]
+   * @param {string} name @param {{fade?:number, loop?:boolean, volume?:number, loopStart?:number, loopEnd?:number}} [opts]
    * @returns {AudioBufferSourceNode}
    */
   playMusic(name, opts = {}) {
@@ -534,6 +534,7 @@ export class AudioManager {
     const src = ctx.createBufferSource();
     src.buffer = entry.buffer;
     src.loop = opts.loop ?? true;
+    if (src.loop && opts.loopEnd > 0) { src.loopStart = opts.loopStart ?? 0; src.loopEnd = Math.min(opts.loopEnd, entry.buffer.duration); }   // intro plays once, then [loopStart, loopEnd] repeats
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, now);
     g.gain.linearRampToValueAtTime(opts.volume ?? 1, now + Math.max(0.01, fade));

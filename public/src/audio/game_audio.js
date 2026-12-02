@@ -35,7 +35,7 @@ export class GameAudio {
     this.speakers = new Map();   // who -> {token, timer}
     this.ducked = false;
     this.uiOpenPlayed = 0; this.uiClosePlayed = 0; this.uiThrottled = 0;
-    this.musicName = null; this._bag = []; this._lastTrack = null; this._mode = null;
+    this.musicName = null; this._bag = []; this._lastTrack = null; this._mode = null; this._themePlayed = false;
     this.loaded = new Set();
     this.stepNames = Array.from({ length: CFG.footsteps.clipCount }, (_, i) => 'step' + String(i + 1).padStart(2, '0'));
     bus.on('speech_started', (who) => this.speechStarted(who));
@@ -70,12 +70,14 @@ export class GameAudio {
 
   /** Music is the large part of the audio payload: load after the game is playable. */
   async loadMusic() {
-    const tracks = { ambient: 'music/AH_MUS_ambient_loop_v001', tavern: 'music/AH_MUS_tavern_night_v001', menu: 'music/AH_MUS_menu_shop_build_v001' };
-    await Promise.all(Object.entries(tracks).map(([n, rel]) => this._load(n, rel, { trim: false }).catch((e) => console.warn('music', n, e.message))));
-    const t = this.cfg.townThemeTrack;
-    if (t) {
-      try { await this.mgr.load('town_theme', t, { trim: false }); this.loaded.add('town_theme'); } catch (e) { console.warn('town theme slot set but missing:', t); }
-    }
+    const tryLoad = (n, rel) => this._load(n, rel, { trim: false }).catch((e) => console.warn('music', n, e.message));
+    // small files first (menu + title loop): the title can play the theme almost at once
+    const loop = this.cfg.townThemeLoop;
+    await Promise.all([tryLoad('menu', 'music/AH_MUS_menu_shop_build_v001'), loop?.track ? tryLoad('town_theme_loop', loop.track) : null]);
+    if (this._mode === 'title') this.setMusicMode('title');
+    const tracks = { ambient: 'music/AH_MUS_ambient_loop_v001', tavern: 'music/AH_MUS_tavern_night_v001' };
+    if (this.cfg.townThemeTrack) tracks.town_theme = this.cfg.townThemeTrack;
+    await Promise.all(Object.entries(tracks).map(([n, rel]) => tryLoad(n, rel)));
     if (this.cfg.doorSound) { try { await this.mgr.load('door', this.cfg.doorSound); this.loaded.add('door'); } catch (_) { /* optional */ } }
     if (this._mode) this.setMusicMode(this._mode);
   }
@@ -113,12 +115,22 @@ export class GameAudio {
   setMusicMode(mode) {
     this._mode = mode;
     if (!this.loaded.size || !this.loaded.has('menu')) return;
+    if (mode === 'title') {
+      // town theme loop on the title screen; menu track if the theme is not configured / not loaded
+      if (!this.loaded.has('town_theme_loop')) return this.setMusicMode('menu');
+      this._mode = 'title';
+      if (this.musicName === 'town_theme_loop') return;
+      this.musicName = 'town_theme_loop';
+      const l = this.cfg.townThemeLoop;
+      this.mgr.playMusic('town_theme_loop', { loop: true, loopStart: l.loopStart, loopEnd: l.loopEnd, volume: dbToGain(this.cfg.townThemeDb), fade: 1.2 });
+      return;
+    }
     if (mode === 'menu') {
       if (this.musicName === 'menu') return;
       this.musicName = 'menu';
       this.mgr.playMusic('menu', { loop: true, volume: dbToGain(this.cfg.menuDb), fade: 0.8 });
     } else if (mode === 'calm') {
-      if (this.musicName && this.musicName !== 'menu') return;
+      if (this.musicName && this.musicName !== 'menu' && this.musicName !== 'town_theme_loop') return;   // a calm track is already playing
       this._nextCalm();
     } else if (mode === 'off') { this.mgr.stopMusic(0.8); this.musicName = null; }
   }
@@ -129,9 +141,14 @@ export class GameAudio {
       this._bag = [...list].sort(() => Math.random() - 0.5);
       if (this._bag[this._bag.length - 1] === this._lastTrack && this._bag.length > 1) this._bag.reverse();
     }
-    const name = this._bag.pop();
+    // the town theme opens the first gameplay session (title -> town); after that the shuffled bag decides
+    let name;
+    if (!this._themePlayed && list.includes('town_theme')) { name = 'town_theme'; this._bag = this._bag.filter((n) => n !== name); }
+    else name = this._bag.pop();
+    if (name === 'town_theme') this._themePlayed = true;
     this._lastTrack = name; this.musicName = name;
-    const src = this.mgr.playMusic(name, { loop: false, volume: dbToGain(this.cfg.calmDb), fade: 2.0 });
+    const db = name === 'town_theme' ? this.cfg.townThemeDb : this.cfg.calmDb;
+    const src = this.mgr.playMusic(name, { loop: false, volume: dbToGain(db), fade: 2.0 });
     src.onended = () => { if (this.musicName === name && this._mode === 'calm') this._nextCalm(); };
   }
 

@@ -9,8 +9,13 @@ export const CFG = {
     duck: { depthDb: -9, attack: 0.35, release: 1.2, holdAfter: 0.15 },   // rule 6 (Godot duck_db/in/out)
     duckMaxSeconds: 20,              // failsafe: a speech with no end releases the duck
     uiOpenDb: -9, uiCloseDb: -10, uiSweepMinInterval: 0.12,
-    /** Drop-in slot for the Suno "ASHMORE HOLLOW" town theme (MP3 not delivered yet). '' = off, nothing is invented. */
-    townThemeTrack: '',
+    /** Suno "ASHMORE HOLLOW" town theme (58.6 s cinematic arc). Played once at the front of the calm rotation, then the
+     *  rotation crossfades on. '' = off. Path is relative to audio/ without extension (ogg, mp3 fallback). */
+    townThemeTrack: 'music/AH_MUS_ashmore_hollow_theme_v001',
+    /** Title-screen version: intro + 4-bar body loop (beat grid 113.5 BPM) with the tail cross-faded into the head, so the
+     *  native Web Audio loop (loopStart..loopEnd) has no seam. '' = title uses the menu track. */
+    townThemeLoop: { track: 'music/AH_MUS_ashmore_hollow_theme_loop_v001', loopStart: 6.582, loopEnd: 15.038 },
+    townThemeDb: -10,
     /** Door creak slot (no door sound has been delivered). '' = doors are silent. */
     doorSound: '',
     calmPlaylist: ['ambient', 'tavern'],
@@ -28,7 +33,7 @@ export const CFG = {
       orc: { pitch: 0.84, volumeDb: 1.5, filterHz: 12000 },
       demon: { pitch: 0.92, volumeDb: -0.5, filterHz: 4200 },
     },
-    clipCount: 17,
+    clipCount: 22,   // 17 original slices + 5 from the second "Hollow Oak Step" take (18..22)
   },
   kitchen: {
     pourDb: -8, simmerDb: -13, fadeOutSeconds: 0.5, pitchVariation: 0.05, simmerMaxSeconds: 14,
