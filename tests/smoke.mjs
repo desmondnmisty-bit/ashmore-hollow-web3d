@@ -1,0 +1,17 @@
+import { serve } from '../tools/serve.mjs';
+import { launch } from './chrome.mjs';
+import fs from 'node:fs';
+fs.mkdirSync('/workspace/ah_web_port_shots', { recursive: true });
+const srv = await serve(8141);
+const { browser, page, logs } = await launch();
+await page.goto('http://127.0.0.1:8141/index.html?shot=1');
+await page.waitForFunction(() => window.__AH?.ready, null, { timeout: 30000 });
+await page.waitForTimeout(1500);
+await page.screenshot({ path: '/workspace/ah_web_port_shots/00_title.png' });
+await page.click('text=Play');
+await page.waitForFunction(() => window.__AH.npcsReady, null, { timeout: 60000 });
+await page.waitForFunction(() => window.__AH.buildingsReady, null, { timeout: 60000 });
+await page.waitForTimeout(2500);
+await page.screenshot({ path: '/workspace/ah_web_port_shots/01_town.png' });
+console.log('logs', logs);
+await browser.close(); srv.close();
