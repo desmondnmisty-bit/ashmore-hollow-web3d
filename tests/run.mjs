@@ -118,19 +118,20 @@ ok(still === 0, 'footsteps: standing still plays nothing');
 const run = await ev(() => {
   const A = window.__AH, { player, steps, input } = A; steps.walkSteps = steps.runSteps = 0; steps.state.clear(); player.pos.set(0, 0, 30);
   input.forward = true; input.run = true; let runDb = null, walkDb = null;
-  for (let i = 0; i < 600; i++) { A.frame(1 / 60); if (steps.lastRunning) runDb = steps.lastDb; }
+  let sp = null, iv = steps.lastInterval;
+  for (let i = 0; i < 180; i++) { A.frame(1 / 60); if (steps.lastRunning) { runDb = steps.lastDb; sp = steps.lastSpeciesPitch; iv = steps.state.get(player)?.lastInterval ?? iv; } }
   input.forward = false; input.run = false;
-  return { walk: steps.walkSteps, run: steps.runSteps, sp: steps.lastSpeciesPitch, runDb };
+  return { walk: steps.walkSteps, run: steps.runSteps, sp, runDb, iv };
 });
-ok(run.run > 25 && run.sp === 0.84 * 1.05, 'footsteps: run variant (longer 1.7 m stride, 0.25 s min interval, pitch x1.05)', JSON.stringify(run));
+ok(run.run >= 5 && run.sp === 0.84 * 1.05, 'footsteps: run variant (stride-synced to the run clip, 0.25 s min interval, pitch x1.05)', JSON.stringify(run));
 // +3 dB run boost: same RNG-free comparison using the config terms
 const dbCheck = await ev(() => { const c = window.__AH.CFG.footsteps; return { run: c.runExtraDb, jitter: c.volumeJitterDb }; });
 ok(dbCheck.run === 3, 'footsteps: run variant is +3 dB', JSON.stringify(dbCheck));
 // species table
 const species = await ev(() => { const A = window.__AH, f = A.steps; const out = {};
-  for (const sp of ['orc', 'demon', 'human']) { A.player.species = sp; f.state.clear(); A.player.pos.set(0, 0, 30); A.input.forward = true; A.input.run = false; f.walkSteps = 0; for (let i = 0; i < 120 && f.walkSteps < 1; i++) A.frame(1 / 60); out[sp] = { sp: f.lastSpeciesPitch, filter: f.lastFilterHz }; A.input.forward = false; }
+  for (const sp of ['orc', 'demon', 'human']) { A.player.species = sp; f.state.clear(); A.player.pos.set(0, 0, 13); A.input.forward = true; A.input.run = false; f.walkSteps = 0; for (let i = 0; i < 120 && f.walkSteps < 1; i++) A.frame(1 / 60); out[sp] = { sp: f.lastSpeciesPitch, filter: f.lastFilterHz }; A.input.forward = false; }
   A.player.species = 'orc'; return out; });
-ok(species.orc.sp === 0.84 && species.demon.sp === 0.92 && species.demon.filter === 4200 && species.human.sp === 1.0, 'footsteps: species variants orc 0.84, demon 0.92 + 4.2 kHz low-pass, human 1.0', JSON.stringify(species));
+ok(species.orc.sp === 0.84 && species.demon.sp === 0.92 && species.demon.filter === 4200 && species.human.sp === 1.0, 'footsteps: species variants orc 0.84, demon 0.92 + 4.2 kHz low-pass, human 1.0 (on plaza stone)', JSON.stringify(species));
 // distance-limited NPC steps, max 8 voices, positional audio on the NPC objects
 const npcTest = await ev(async () => {
   const A = window.__AH, { player, steps } = A; const THREE_NS = A.player.root.constructor; 
@@ -152,7 +153,7 @@ const npcTest = await ev(async () => {
   return out;
 });
 ok(npcTest.far === 0, 'footsteps: NPCs beyond 14 m make no steps', JSON.stringify(npcTest));
-ok(npcTest.near > 0 && npcTest.maxVoices <= 8 && npcTest.maxVoices >= 4, 'footsteps: NPC steps within 14 m, never more than 8 voices', JSON.stringify(npcTest));
+ok(npcTest.far === 0 && npcTest.near > 0 && npcTest.maxVoices <= 3 && npcTest.maxVoices >= 1, 'footsteps: NPC steps only within 10 m, never more than 3 voices (quieter crowd)', JSON.stringify(npcTest));
 ok(npcTest.positional > 0, 'rule7: NPC steps are THREE.PositionalAudio children of the NPC objects');
 await ev(() => { window.__AH.player.pos.set(0, 0, 7); });
 

@@ -113,7 +113,10 @@ export class Npc extends Actor {
       if (this.wait <= 0) { this.target = this.pickTarget(world); this.wait = 2 + this.rng() * 5; }
       return;
     }
-    if (this.walkToward(this.target, dt, world)) this.target = null;
+    const before = this.pos.x + this.pos.z;
+    if (this.walkToward(this.target, dt, world)) { this.target = null; this.stuck = 0; return; }
+    this.stuck = Math.abs(this.pos.x + this.pos.z - before) < this.walkSpeed * dt * 0.2 ? (this.stuck || 0) + dt : 0;
+    if (this.stuck > 1.5) { this.target = null; this.stuck = 0; }    // blocked by a solid: pick somewhere else
   }
   /** Returns true when arrived. */
   walkToward(t, dt, world, speed = this.walkSpeed) {
@@ -121,7 +124,7 @@ export class Npc extends Actor {
     if (d < 0.25) { this.speed = 0; this.play('idle'); return true; }
     const step = Math.min(d, speed * dt);
     this.pos.x += dx / d * step; this.pos.z += dz / d * step;
-    world.collide(this.pos, this.radius);
+    world.collide(this.pos, this.radius, 'gate');
     this.face(dx, dz, dt, 8); this.speed = speed; this.play('walk', 0.85 * speed / 1.6);
     return false;
   }

@@ -10,6 +10,9 @@ import { GameAudio } from './audio/game_audio.js';
 import { FootstepSystem } from './audio/footsteps.js';
 import { KitchenSfx } from './audio/kitchen.js';
 import { UI } from './ui.js';
+import { Interiors } from './interiors.js';
+import { ActionRunner, SmartObject, setSmartData } from './actions.js';
+import { FurnitureShop } from './furniture.js';
 
 const DATA = new URL('../data/', import.meta.url).href;
 const j = (f) => fetch(DATA + f).then((r) => r.json());
@@ -32,15 +35,17 @@ async function boot() {
   scene.add(camera);                                    // the AudioListener lives on the camera (rule 7)
   addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-  const [farmData, namesData, dialogueData] = await Promise.all([j('farm.json'), j('display_names.json'), j('dialogue.json')]);
+  const [farmData, namesData, dialogueData, furnData] = await Promise.all([j('farm.json'), j('display_names.json'), j('dialogue.json'), j('furniture.json')]);
+  setSmartData(furnData.smart);
   const names = new DisplayNames(namesData);
   const game = new GameState(farmData);
   const world = new World(scene, renderer);
+  world.smart = [];
   const audio = new GameAudio(camera, bus, { ext: params.get('ext') || undefined });
   const econ = new FarmEconomy(game, farmData);
   const field = new FarmField(game, econ, { lot: world.lot });
   const lib = new ModelLibrary();
-  const steps = new FootstepSystem(audio);
+  const steps = new FootstepSystem(audio); steps.world = world;
   const kitchen = new KitchenSfx(audio, bus, () => player.pos);
   const input = { forward: false, back: false, left: false, right: false, run: false, axisX: 0, axisZ: 0 };
 
@@ -51,11 +56,21 @@ async function boot() {
 
   const player = new Player({ id: 'flower', name: 'Flower', species: 'orc', height: 1.75 });
   const npcs = [];
-  const A = { game, audio, steps, kitchen, field, econ, world, player, npcs, camera, scene, renderer, bus, names, errors, input, CFG };
+  const A = { game, audio, steps, kitchen, field, econ, world, player, npcs, camera, scene, renderer, bus, names, errors, input, CFG, inside: null };
   window.__AH = A;
+  A.actions = new ActionRunner(A);
+  A.interiors = new Interiors(A);
+  // kitchen-yard cook stations + notice board become smart objects (interaction point in front, facing the object)
+  for (const so of world.cooks) {
+    so.smart = SmartObject.make(A, { key: 'cook_' + so.id, name: so.name, object: so.object, pos: so.pos.clone(), point: new THREE.Vector3(so.pos.x, 0, so.pos.z + 1.3), faceYaw: Math.PI, verbs: so.id, collider: world.colliders.find((c) => c.name === so.id), canBoil: true });
+    so.smart.npcLock = so;
+  }
+  { const nb = world.noticeBoard, f = new THREE.Vector3(Math.sin(nb.rotation.y), 0, Math.cos(nb.rotation.y));
+    SmartObject.make(A, { key: 'notice', name: 'Notice board', object: nb, pos: nb.position.clone(), point: nb.position.clone().addScaledVector(f, 1.2), faceYaw: Math.atan2(-f.x, -f.z), verbs: 'notice' }); }
 
   const ui = new UI({ game, audio, names, econ, field, world, player, startEnabled: START_ENABLED, dialogue_data: dialogueData });
   A.ui = ui;
+  A.furniture = new FurnitureShop(A, furnData);
   ui.refreshHud();
   document.getElementById('loading').remove();
 
@@ -63,7 +78,7 @@ async function boot() {
   const sfxReady = audio.loadSfx().catch((e) => { console.error('sfx', e); errors.push(String(e)); });
   const playerModelFor = (id) => (id === 'five' ? 'AH_CAST_five.glb' : 'AH_CAST_flower.glb');
   let startPromise = null;
-  const buildingsReady = world.loadBuildings();
+  const buildingsReady = world.loadBuildings().then(() => { addDoors(); return world.loadPlazaTrees(); });
   audio.loadMusic().then(() => audio.setMusicMode(ui.title ? 'title' : 'calm')).catch((e) => console.warn('music', e));
   steps.register(player, true);
 
@@ -107,15 +122,15 @@ async function boot() {
   let cookTimer = 12;
   const cookTask = (n) => {
     if (cookTimer > 0) return null;
-    const free = world.cooks.filter((c) => !c.inUse); if (!free.length) return null;
+    const free = world.cooks.filter((c) => !c.inUse && !c.smart?.inUse); if (!free.length) return null;
     const so = free[Math.floor(Math.random() * free.length)]; so.inUse = true; cookTimer = 20 + Math.random() * 20;
     return { phase: 'walk', at: new THREE.Vector3(so.pos.x, 0, so.pos.z + 1.3), seconds: 9, face: { x: so.pos.x, z: so.pos.z },
-      onStart: () => bus.emit('smart_object_sfx_started', so.id, so.object, so.useSfxId),
-      onDone: () => { bus.emit('smart_object_sfx_stopped', so.id); so.inUse = false; } };
+      onStart: () => {},                                  // NPC cooking is silent: the boil/simmer only plays while the PLAYER uses it
+      onDone: () => { so.inUse = false; } };
   };
 
   // ---- camera rig
-  const cam = { yaw: 0.4, pitch: 0.55, dist: 9.5, pos: new THREE.Vector3(), look: new THREE.Vector3() };
+  const cam = { yaw: 0.4, pitch: 0.55, dist: 9.5, pos: new THREE.Vector3(), look: new THREE.Vector3() }; A.cam = cam;
   addEventListener('keydown', (e) => keyEvent(e, true)); addEventListener('keyup', (e) => keyEvent(e, false));
   function keyEvent(e, down) {
     if (e.target?.tagName === 'INPUT') return;
@@ -123,17 +138,21 @@ async function boot() {
     const map = { KeyW: 'forward', ArrowUp: 'forward', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run' };
     if (map[k]) { input[map[k]] = down; if (!k.startsWith('Shift')) e.preventDefault?.(); }
     if (!down) return;
-    if (k === 'KeyQ') cam.yaw += 0.18; if (k === 'KeyE') cam.yaw -= 0.18;
-    if (k === 'KeyF') interact();
+    if (k === 'KeyQ') cam.yaw += 0.18; if (k === 'KeyC') cam.yaw -= 0.18;
+    if (k === 'KeyE' || k === 'KeyF') interact();
+    if (/^Digit[1-4]$/.test(k)) interact(Number(k.slice(5)) - 1);
+    if (k === 'KeyR' && A.furniture.placing) A.furniture.rotate();
     if (k === 'KeyM') ui.toggleCard('map'); if (k === 'KeyK') ui.toggleCard('spellbook'); if (k === 'KeyB') ui.toggleCard('build'); if (k === 'KeyG') ui.toggleCard('farm');
     if (k === 'KeyP') ui.toggleCard('pause'); if (k === 'KeyX' && !ui.modal) ui.cast(); if (k === 'KeyZ' && !ui.modal) sleep();
+    if (k === 'Escape' && A.actions.busy) { A.actions.cancel('esc'); return; }
+    if (k === 'Escape' && A.furniture.placing) { A.furniture.stopPlacing(); return; }
     if (k === 'Escape') { if (ui.dialogue) ui.closeDialogue(); else if (placeMode) ui.setPlacement(placeMode); else if (ui.openKind) ui.closeCard(); else ui.toggleCard('pause'); }
   }
   let dragging = false, lx = 0;
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('pointerdown', (e) => { if (e.button === 2) { dragging = true; lx = e.clientX; } else if (e.button === 0) onClickWorld(e); });
   addEventListener('pointerup', () => { dragging = false; });
-  addEventListener('pointermove', (e) => { if (dragging) { cam.yaw -= (e.clientX - lx) * 0.006; lx = e.clientX; } if (placeMode) updateGhost(e); });
+  addEventListener('pointermove', (e) => { if (dragging) { cam.yaw -= (e.clientX - lx) * 0.006; lx = e.clientX; } if (placeMode) updateGhost(e); if (A.furniture.placing) A.furniture.hover(groundAt(e)); });
   canvas.addEventListener('wheel', (e) => { cam.dist = Math.max(4, Math.min(18, cam.dist + e.deltaY * 0.01)); }, { passive: true });
 
 
@@ -158,6 +177,7 @@ async function boot() {
   const groundAt = (e) => { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.ray.intersectPlane(ground, hit) ? hit : null; };
   function updateGhost(e) { const h = groundAt(e); if (!h || !ghost) return; const s = field.snap(h.x, h.z); ghost.position.set(s.x, 0.1, s.z); ghost.material.color.setHex(placeMode === 'remove' ? 0xff9955 : (field.placementProblem(h.x, h.z) ? 0xff4444 : 0x55ff77)); }
   function onClickWorld(e) {
+    if (A.furniture.placing) { A.furniture.click(groundAt(e)); return; }
     if (!placeMode) return; const h = groundAt(e); if (!h) return;
     if (placeMode === 'place') field.placePlot(h.x, h.z, true); else { const p = field.plotAt(h.x, h.z); if (p) field.removePlot(p); }
     ui.refreshOpen(); updateGhost(e);
@@ -167,24 +187,65 @@ async function boot() {
   // ---- interaction
   const gate = makeGate(scene, world);
   A.gate = gate;
+  /** Things the player can use right now: in range of the interaction point, or near the object AND facing it. */
+  const _f = new THREE.Vector3();
+  function smartCandidates() {
+    const pp = player.pos, out = [], room = A.inside;
+    _f.set(Math.sin(player.yaw), 0, Math.cos(player.yaw));
+    const list = room ? room.smart.concat(room.doorSmart ? [room.doorSmart] : []) : world.smart;
+    for (const so of list) {
+      if (!so.verbs.length) continue;
+      const dp = Math.hypot(so.point.x - pp.x, so.point.z - pp.z), dx = so.pos.x - pp.x, dz = so.pos.z - pp.z, d = Math.hypot(dx, dz);
+      const facing = d > 1e-3 ? (dx * _f.x + dz * _f.z) / d : 1;
+      if (dp < 1.3 || (d < so.reach && facing > 0.35)) out.push({ d: Math.min(dp, d) - facing * 0.3, so, label: so.inUse && so.user === player ? `Stop: ${so.verbs[0].label}` : so.verbs[0].label + (so.verbs.length > 1 ? '' : '') + ` (${so.name})`, run: (vi = 0) => (A.actions.cur?.so === so ? A.actions.cancel('esc') : A.actions.start(so, vi)) });
+    }
+    return out;
+  }
   function candidates() {
-    const pp = player.pos, out = [];
-    for (const n of npcs) { const d = Math.hypot(n.pos.x - pp.x, n.pos.z - pp.z); if (d < 3 && n.root.visible) out.push({ d, label: n.silent ? `${n.name} (silent)` : `Talk to ${n.name}`, run: () => ui.openDialogue(n) }); }
-    const p = field.nearest(pp.x, pp.z, 2.8); if (p) out.push({ d: Math.hypot(p.x - pp.x, p.z - pp.z), label: `${p.displayName()} — ${p.statusText()}`, run: () => { ui.focusPlot = p; bus.emit('farm_plot_inspected', p); ui.openCard('farm'); } });
-    for (const so of world.cooks) { const d = Math.hypot(so.pos.x - pp.x, so.pos.z - pp.z); if (d < 2.6) out.push({ d, label: so.inUse ? `Stop using ${so.name}` : `Cook at ${so.name}`, run: () => useCook(so) }); }
-    if (world.shopSpot) { const d = Math.hypot(world.shopSpot.x - pp.x, world.shopSpot.z - pp.z); if (d < 4) out.push({ d, label: 'Shop at the Grocery Store', run: () => ui.openCard('grocery') }); }
-    const gd = Math.hypot(gate.pos.x - pp.x, gate.pos.z - pp.z); if (gd < 3) out.push({ d: gd, label: gate.open ? 'Close gate' : 'Open gate', run: () => gate.toggle(audio) });
+    const pp = player.pos, out = smartCandidates();
+    if (!A.inside) {
+      for (const n of npcs) { const d = Math.hypot(n.pos.x - pp.x, n.pos.z - pp.z); if (d < 3 && n.root.visible) out.push({ d, label: n.silent ? `${n.name} (silent)` : `Talk to ${n.name}`, run: () => ui.openDialogue(n) }); }
+      const p = field.nearest(pp.x, pp.z, 2.8); if (p) out.push({ d: Math.hypot(p.x - pp.x, p.z - pp.z), label: `${p.displayName()} — ${p.statusText()}`, run: () => { ui.focusPlot = p; bus.emit('farm_plot_inspected', p); ui.openCard('farm'); } });
+      const gd = Math.hypot(gate.pos.x - pp.x, gate.pos.z - pp.z); if (gd < 3) out.push({ d: gd, label: gate.open ? 'Close gate' : 'Open gate', run: () => gate.toggle(audio) });
+    }
     out.sort((a, b) => a.d - b.d); return out;
   }
-  function interact() { if (ui.modal) return; const c = candidates()[0]; c?.run(); }
+  function interact(vi = 0) { if (ui.modal) return; if (A.actions.busy && vi === 0) { A.actions.cancel('esc'); return; } const c = candidates()[0]; c?.run(vi); }
   A.interact = interact; A.candidates = candidates;
-  function useCook(so) {
-    if (so.inUse) { so.inUse = false; bus.emit('smart_object_sfx_stopped', so.id); clearTimeout(so.timer); return; }
-    so.inUse = true; bus.emit('smart_object_sfx_started', so.id, so.object, so.useSfxId);
-    so.timer = setTimeout(() => { if (so.inUse) { so.inUse = false; bus.emit('smart_object_sfx_stopped', so.id); game.addNeed('hunger', 10); game.addNeed('fun', 4); game.toast(`You cooked at the ${so.name.toLowerCase()}.`); } }, 8000);
-  }
+  /** Old test hook: toggles the player's cook action at a kitchen-yard station. */
+  function useCook(so) { const sm = so.smart; if (A.actions.cur?.so === sm) { A.actions.cancel('esc'); return; } player.pos.set(sm.point.x, 0, sm.point.z); A.actions.start(sm, 0); }
   A.useCook = useCook;
-  function sleep() { game.hour = 6; game.nextDay(); game.addNeed('sleep', 40); game.toast('You slept until morning.'); game.save(); }
+
+  // ---- doors: every building is enterable
+  function addDoors() {
+    for (const b of world.doors) {
+      b.smart = SmartObject.make(A, { key: 'door_' + b.id, name: b.name, object: b.group, pos: b.door.clone().addScaledVector(b.fwd, -1.1), point: b.door.clone(), faceYaw: Math.atan2(-b.fwd.x, -b.fwd.z), reach: 2.2,
+        verbs: [{ label: `Enter ${b.name}`, secs: 0.5, pose: 'stand', run: () => enterBuilding(b) }] });
+    }
+  }
+  const fade = document.createElement('div'); fade.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s;z-index:19'; document.body.append(fade);
+  async function enterBuilding(b) {
+    if (A.entering) return; A.entering = true; fade.style.opacity = '1';
+    audio.playAt(b.group, 'door', { refDistance: 3, rolloffFactor: 1.5 });
+    try {
+      const R = await A.interiors.room(b);
+      if (!R.doorSmart) R.doorSmart = new SmartObject(A, { key: 'door_in_' + b.id, name: 'Door', object: R.door.panel, pos: R.door.pos.clone(), point: R.door.pos.clone().add(new THREE.Vector3(0, 0, -0.9)), faceYaw: 0, reach: 1.8, room: R,
+        verbs: [{ label: `Leave ${b.name}`, secs: 0.4, pose: 'stand', run: () => exitBuilding() }, { label: 'Open / close the door', secs: 0.3, pose: 'stand', run: () => A.interiors.setDoor(R, !R.door.open) }] });
+      A.interiors.setDoor(R, false, false);
+      for (const r of A.interiors.rooms.values()) r.group.visible = r === R;
+      A.inside = R; player.pos.copy(R.spawn); player.yaw = Math.PI; player.root.rotation.y = Math.PI;
+      A.outYaw = cam.yaw; cam.yaw = 0; A.camInit = false; bus.emit('entered_building', b.id); ui.refreshHud();
+    } catch (e) { console.error(e); errors.push(String(e)); }
+    setTimeout(() => { fade.style.opacity = '0'; A.entering = false; }, 120);
+  }
+  function exitBuilding() {
+    const R = A.inside; if (!R) return; const b = R.building;
+    A.actions.cancel('exit'); A.interiors.setDoor(R, true);
+    A.inside = null; player.pos.copy(b.door).addScaledVector(b.fwd, 0.4); player.yaw = Math.atan2(b.fwd.x, b.fwd.z); player.root.rotation.y = player.yaw;
+    if (A.outYaw !== undefined) cam.yaw = A.outYaw; A.camInit = false; bus.emit('left_building', b.id); setTimeout(() => { A.interiors.setDoor(R, false, false); if (A.inside !== R) R.group.visible = false; }, 400);
+  }
+  A.enterBuilding = enterBuilding; A.exitBuilding = exitBuilding;
+  function sleep() { if (A.actions.busy && A.actions.cur.v.pose !== 'sleep') A.actions.cancel('sleep'); game.hour = 6; game.nextDay(); game.addNeed('sleep', 40); game.toast('You slept until morning.'); game.save(); }
   ui.sleep = sleep; A.sleep = sleep;
 
   // ---- start / continue
@@ -231,23 +292,27 @@ async function boot() {
     const live = A.started && !ui.paused;
     if (live) {
       game.tick(dt); cookTimer -= dt;
-      if (!ui.modal) player.move(dt, input, cam.yaw, world); else { player.speed = 0; player.play('idle'); }
+      if (A.actions.busy) { if (!ui.modal) A.actions.update(dt, input); }
+      else if (!ui.modal) player.move(dt, input, cam.yaw, world); else { player.speed = 0; player.play('idle'); }
+      if (A.inside && !A.entering && player.pos.z > A.inside.exitZ) exitBuilding();
       player.update(dt);
       for (const n of npcs) n.update(dt, world, n.role === 'farmhand' ? claimPlotTask : n.role === 'cook' ? cookTask : null);
-      steps.update(dt); kitchen.update(dt); ambientLines(dt); gate.update(dt);
+      steps.update(dt); kitchen.update(dt); if (!A.inside) ambientLines(dt); gate.update(dt); A.interiors.update(dt); A.furniture.update(dt);
       for (const [p, v] of plotViews) { /* visuals refresh on state change */ }
       world.updateLight(game.hour, player.pos);
     }
-    focus.set(player.pos.x, 1.5, player.pos.z);
-    const cp = Math.cos(cam.pitch), want = new THREE.Vector3(focus.x + Math.sin(cam.yaw) * cp * cam.dist, focus.y + Math.sin(cam.pitch) * cam.dist, focus.z + Math.cos(cam.yaw) * cp * cam.dist);
+    A.time = (A.time || 0) + dt; for (const f of world.animated) f(A.time);
+    focus.set(player.pos.x, A.inside ? 0.8 : 1.5, player.pos.z);
+    const camDist = A.inside ? 10.5 : cam.dist, camPitch = A.inside ? 0.98 : cam.pitch;
+    const cp = Math.cos(camPitch), want = new THREE.Vector3(focus.x + Math.sin(cam.yaw) * cp * camDist, focus.y + Math.sin(camPitch) * camDist, focus.z + Math.cos(cam.yaw) * cp * camDist);
     if (!A.camInit) { cam.pos.copy(want); A.camInit = true; }
     cam.pos.lerp(want, 1 - Math.exp(-9 * dt));       // camera smoothing
-    camera.position.copy(cam.pos); camera.lookAt(focus);
+    if (A.camOverride) { camera.position.copy(A.camOverride.pos); camera.lookAt(A.camOverride.look); } else { camera.position.copy(cam.pos); camera.lookAt(focus); }
     hudT += dt; promptT += dt;
     if (hudT > 0.25) { hudT = 0; ui.refreshHud(); }
     if (promptT > 0.1) {
       promptT = 0;
-      if (A.started && !ui.modal) { const c = candidates()[0]; ui.setPrompt(c ? `F — ${c.label}` : ''); } else ui.setPrompt('');
+      if (A.started && !ui.modal && !A.actions.busy) { const c = candidates()[0]; ui.setPrompt(c ? `E — ${c.label}` + (c.so && c.so.verbs.length > 1 ? c.so.verbs.slice(1).map((v, i) => `   ${i + 2} — ${v.label}`).join('') : '') : ''); } else ui.setPrompt(A.actions.busy ? 'Move or Esc to cancel' : '');
       const p = A.started ? field.nearest(player.pos.x, player.pos.z, 3.2) : null; if (p !== ui.focusPlotAuto) { ui.focusPlotAuto = p; ui.refreshCropCard(p || (ui.focusPlot && field.nearest(player.pos.x, player.pos.z, 8)) || null); }
     }
     if (A.render !== false) renderer.render(scene, camera);
@@ -264,8 +329,9 @@ function makeGate(scene, world) {
   const pivot = new THREE.Group(); pivot.position.set(x - 1.8, 0, z);
   const slab = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.9, 0.1), new THREE.MeshStandardMaterial({ color: 0x8a6a3a })); slab.position.set(1.8, 0.55, 0); slab.castShadow = true; pivot.add(slab);
   scene.add(pivot);
-  const g = { pivot, open: false, t: 0, pos: new THREE.Vector3(x, 0, z), object: slab,
-    toggle(audio) { this.open = !this.open; audio.playAt(slab, 'door', { refDistance: 3, rolloffFactor: 1.5 }); bus.emit('ui_gate', this.open); },
+  const col = world.addBox(x, z, 3.6, 0.25, 0, 'gate');
+  const g = { pivot, open: false, t: 0, pos: new THREE.Vector3(x, 0, z), object: slab, collider: col,
+    toggle(audio) { this.open = !this.open; col.off = this.open; audio.playAt(slab, 'door', { refDistance: 3, rolloffFactor: 1.5 }); bus.emit('ui_gate', this.open); },
     update(dt) { const target = this.open ? -Math.PI / 2 * 0.95 : 0; this.t += (target - this.t) * Math.min(1, dt * 6); pivot.rotation.y = this.t; } };
   return g;
 }

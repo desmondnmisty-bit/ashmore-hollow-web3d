@@ -25,8 +25,11 @@ export const CFG = {
   footsteps: {
     walkStride: 1.0, runStride: 1.7, walkMinInterval: 0.36, runMinInterval: 0.25,
     minSpeed: 0.6, runSpeedThreshold: 6.5, teleportSpeed: 25, firstStepFraction: 0.7, velocitySmoothing: 0.5, tick: 0.05,
-    playerDb: -6, npcDb: -11, runExtraDb: 3, volumeJitterDb: 1.5, pitchVariation: 0.05, runPitchScale: 1.05,
-    npcRadius: 14, maxDistance: 16, maxNpcVoices: 8, speechPlayerDb: -8,
+    playerDb: -16, npcDb: -24,   // Misty 2026-12-03: steps were too loud/constant -> -10 dB player, -13 dB NPC
+    runExtraDb: 3, volumeJitterDb: 1.5, pitchVariation: 0.05, runPitchScale: 1.05,
+    npcRadius: 10, maxDistance: 12, maxNpcVoices: 3,
+    /** surface under the walker: grass is soft and muffled, plaza stone and wood floors are crisper */
+    surfaces: { grass: { name: 'grass', db: -6, hz: 2600 }, dirt: { name: 'dirt', db: -3, hz: 6000 }, stone: { name: 'stone', db: -1, hz: 14000 }, wood: { name: 'wood', db: 0, hz: 20500 } }, speechPlayerDb: -8,
     profiles: {   // data/audio/footsteps/*.tres
       default: { pitch: 1.0, volumeDb: 0, filterHz: 20500 },
       human: { pitch: 1.0, volumeDb: 0, filterHz: 20500 },

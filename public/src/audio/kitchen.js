@@ -22,6 +22,7 @@ export class KitchenSfx {
     const a = this.audio;
     if (!a.loaded.has('pour') || !a.loaded.has('simmer')) return false;
     if (this.voices.size >= this.cfg.maxVoices) { this.rejected++; return false; }
+    obj.updateWorldMatrix?.(true, false);
     const pp = this.getPlayerPos();
     if (pp && pp.distanceTo(obj.getWorldPosition(_v)) > this.cfg.startRadius) { this.rejected++; return false; }
     const rate = 1 + (Math.random() * 2 - 1) * this.cfg.pitchVariation;

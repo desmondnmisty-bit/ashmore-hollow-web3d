@@ -51,14 +51,16 @@ export class FootstepSystem {
     st.since += dt;
     if (spd < c.minSpeed) { this._reset(st); return false; }
     const running = spd >= c.runSpeedThreshold;
-    const stride = running ? c.runStride : c.walkStride;
-    st.dist = Math.min(st.dist + spd * dt, stride * 2);
-    const gap = running ? c.runMinInterval : c.walkMinInterval;
-    if (st.dist < stride || st.since < gap || !mayPlay) return false;
-    st.dist -= stride; st.since = 0;
+    // Cadence follows the actual stride: one walk/run clip loop = two footfalls (left + right) at its playback rate.
+    const act = a.current, clip = act?.getClip?.(), ts = Math.abs(act?.timeScale || 1);
+    let interval = clip && clip.duration > 0.2 ? clip.duration / 2 / ts : (running ? c.runStride : c.walkStride) / spd;
+    interval = Math.max(interval, running ? c.runMinInterval : c.walkMinInterval);
+    st.phase = (st.phase ?? c.firstStepFraction) + dt / interval;
+    if (st.phase < 1 || !mayPlay) { if (st.phase > 2) st.phase = 1; return false; }
+    st.phase -= 1; st.since = 0; st.lastInterval = interval;
     return this._play(a, running, isPlayer);
   }
-  _reset(st) { st.dist = this.cfg.walkStride * this.cfg.firstStepFraction; st.vx = 0; st.vz = 0; }
+  _reset(st) { st.dist = this.cfg.walkStride * this.cfg.firstStepFraction; st.phase = this.cfg.firstStepFraction; st.vx = 0; st.vz = 0; }
 
   _play(a, running, isPlayer) {
     const c = this.cfg, names = this.audio.stepNames;
@@ -67,14 +69,16 @@ export class FootstepSystem {
     if (names.length > 1 && pick === this.lastClip) pick = (pick + 1 + Math.floor(this.rng() * (names.length - 1))) % names.length;
     this.lastClip = pick;
     const speciesPitch = prof.pitch * (running ? c.runPitchScale : 1);
-    let db = (isPlayer ? c.playerDb : c.npcDb) + prof.volumeDb + (running ? c.runExtraDb : 0) + (this.rng() * 2 - 1) * c.volumeJitterDb;
+    const surf = c.surfaces[this.world?.surfaceAt(a.root.position.x, a.root.position.z) || 'grass'] || c.surfaces.grass;
+    this.lastSurface = surf.name;
+    let db = (isPlayer ? c.playerDb : c.npcDb) + prof.volumeDb + surf.db + (running ? c.runExtraDb : 0) + (this.rng() * 2 - 1) * c.volumeJitterDb;
     if (isPlayer && this.audio.speaking) db += c.speechPlayerDb;   // speech and foley never stack
-    const opts = { category: 'footstep', force: true, pitchScale: speciesPitch, pitchVariation: c.pitchVariation, volume: dbToGain(db), filterHz: prof.filterHz };
+    const opts = { category: 'footstep', force: true, pitchScale: speciesPitch, pitchVariation: c.pitchVariation, volume: dbToGain(db), filterHz: Math.min(prof.filterHz, surf.hz) };
     let h;
     if (isPlayer) h = this.audio.mgr.playSfx(names[pick], opts);
     else h = this.audio.mgr.playAt(a.root, names[pick], { ...opts, refDistance: 4, rolloffFactor: 1, maxDistance: c.maxDistance, distanceModel: 'inverse' });
     if (!h) return false;
-    this.lastSpeciesPitch = speciesPitch; this.lastPitch = h.rate; this.lastFilterHz = prof.filterHz; this.lastDb = db; this.lastRunning = running;
+    this.lastSpeciesPitch = speciesPitch; this.lastPitch = h.rate; this.lastFilterHz = Math.min(prof.filterHz, surf.hz); this.lastDb = db; this.lastRunning = running;
     if (running) this.runSteps++; else this.walkSteps++;
     if (!isPlayer) { this.npcSteps++; this._npcEnds.push(h.endTime); }
     return true;

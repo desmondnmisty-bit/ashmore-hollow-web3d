@@ -86,6 +86,15 @@ export class UI {
     mk('farm', 'Farm', (b) => this.buildFarm(b));
     mk('grocery', 'Grocery Store', (b) => this.buildGrocery(b));
     mk('pause', 'Paused', (b) => this.buildPause(b));
+    this._mk = mk;
+  }
+  registerCard(kind, title, build) { this._mk(kind, title, build); }
+  /** Timed-action progress bar (label + fill); null hides it. */
+  setAction(label, f = 0) {
+    let b = document.getElementById('actbar');
+    if (!b) { b = document.createElement('div'); b.id = 'actbar'; b.style.cssText = 'position:fixed;left:50%;bottom:130px;transform:translateX(-50%);width:min(70vw,320px);background:rgba(24,16,30,.88);border-radius:12px;padding:8px 12px;font-size:14px;z-index:16;pointer-events:none'; b.innerHTML = '<div class="lbl"></div><div class="bar"><i style="width:0"></i></div>'; document.body.append(b); }
+    if (!label) { b.hidden = true; return; }
+    b.hidden = false; b.querySelector('.lbl').textContent = label; b.querySelector('i').style.width = Math.round(f * 100) + '%';
   }
   get paused() { return this.openKind === 'pause'; }
   get modal() { return !!this.openKind || !!this.dialogue || !!this.title; }
@@ -96,7 +105,7 @@ export class UI {
     if (swapping) { this.cards[this.openKind].el.hidden = true; }
     this.openKind = kind; const c = this.cards[kind]; c.el.hidden = false; this.refreshOpen();
     $('#menuDrop').hidden = true;
-    if (kind === 'pause' || kind === 'build' || kind === 'grocery') this.audio.setMusicMode('menu');
+    if (kind === 'pause' || kind === 'build' || kind === 'grocery' || kind === 'furniture') this.audio.setMusicMode('menu');
     bus.emit('ui_panel_opened', kind);
   }
   closeCard(kind = this.openKind) {

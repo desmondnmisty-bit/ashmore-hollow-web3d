@@ -14,6 +14,7 @@ export class GameState {
     this.player = { id: 'flower', name: 'Flower', species: 'orc' };
     this.farm = {};                   // saved farm dict (starter seeds granted, plots, weather)
     this.flags = {};
+    this.furniture = {};              // room id -> [{id, file, kind, species, x, z, yaw}] (player-edited layouts)
     this.harmony = 0;
     this.toasts = [];
   }
@@ -35,13 +36,13 @@ export class GameState {
   nextDay() { this.day++; this.flags = Object.fromEntries(Object.entries(this.flags).filter(([k]) => !/_d$/.test(k))); bus.emit('day_changed', this.day); }
   clockText() { const h = Math.floor(this.hour), m = Math.floor((this.hour - h) * 60); return `Day ${this.day} · ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
   save(extra = {}) {
-    try { this.storage?.setItem(KEY, JSON.stringify({ coin: this.coin, items: this.items, needs: this.needs, day: this.day, hour: this.hour, player: this.player, farm: this.farm, flags: this.flags, ...extra })); } catch (_) { /* private mode */ }
+    try { this.storage?.setItem(KEY, JSON.stringify({ coin: this.coin, items: this.items, needs: this.needs, day: this.day, hour: this.hour, player: this.player, farm: this.farm, flags: this.flags, furniture: this.furniture, ...extra })); } catch (_) { /* private mode */ }
   }
   load() {
     try {
       const raw = this.storage?.getItem(KEY); if (!raw) return null;
       const d = JSON.parse(raw);
-      Object.assign(this, { coin: d.coin, items: d.items || {}, needs: d.needs || this.needs, day: d.day || 1, hour: d.hour ?? 8, player: d.player || this.player, farm: d.farm || {}, flags: d.flags || {} });
+      Object.assign(this, { coin: d.coin, items: d.items || {}, needs: d.needs || this.needs, day: d.day || 1, hour: d.hour ?? 8, player: d.player || this.player, farm: d.farm || {}, flags: d.flags || {}, furniture: d.furniture || {} });
       return d;
     } catch (_) { return null; }
   }
