@@ -1,0 +1,1986 @@
+{
+"_note": "Generated from ashmore-hollow-godot assets/sims/smart_objects/furniture/*.tres and data/economy/prices.json",
+"smart": {
+"AH_PROP_MailboxStand_Demon_v01.glb": {
+"name": "Mailbox Stand (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_StackedOrbs_v01.glb": {
+"name": "Stacked Orbs (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_EggVesselLow_v01.glb": {
+"name": "Egg Vessel Low (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Desk_Orc_v01.glb": {
+"name": "Desk (Orc)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Nightstand_Skeleton_v01.glb": {
+"name": "Nightstand (Skeleton)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Chest_Demon_v01.glb": {
+"name": "Chest (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_NightstandLamp_Skeleton_v01.glb": {
+"name": "Nightstand Lamp (Skeleton)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_Toilet_v01.glb": {
+"name": "Toilet (Demon)",
+"verbs": [
+"Wash Up"
+],
+"need": "hygiene",
+"rate": 12.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_MirrorOval_v01.glb": {
+"name": "Mirror Oval (Demon)",
+"verbs": [
+"Wash Up"
+],
+"need": "hygiene",
+"rate": 12.0,
+"duration": 6.0
+},
+"AH_PROP_TV_Orc_v01.glb": {
+"name": "T V (Orc)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Fridge_Orc_v01.glb": {
+"name": "Fridge (Orc)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Bench_Demon_v01.glb": {
+"name": "Bench (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_CoffeeTable_v01.glb": {
+"name": "Coffee Table (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Cheap_ArmorStand_v01.glb": {
+"name": "Armor Stand",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_FirePit_v01.glb": {
+"name": "Fire Pit (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Ottoman_Orc_v01.glb": {
+"name": "Ottoman (Orc)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_ClawMachine_v01.glb": {
+"name": "Claw Machine (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_FridgeSpiked_v01.glb": {
+"name": "Fridge Spiked (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Fridge_Skeleton_v01.glb": {
+"name": "Fridge (Skeleton)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Desk_Zombie_v01.glb": {
+"name": "Desk (Zombie)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_DresserHutch_Demon_v01.glb": {
+"name": "Dresser Hutch (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_SofaWide_v01.glb": {
+"name": "Sofa Wide (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Cheap_Firepit_v01.glb": {
+"name": "Firepit",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Armchair_Zombie_v01.glb": {
+"name": "Armchair (Zombie)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Bed_Orc_v01.glb": {
+"name": "Bed (Orc)",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_Stove_Orc_v01.glb": {
+"name": "Stove (Orc)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_NightstandLamp_Human_v01.glb": {
+"name": "Nightstand Lamp (Human)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_ConsoleTable_v01.glb": {
+"name": "Console Table (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Cheap_TV_v01.glb": {
+"name": "T V",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Ottoman_Demon_v01.glb": {
+"name": "Ottoman (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_LampBranches_v01.glb": {
+"name": "Lamp Branches (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_MirrorShield_v01.glb": {
+"name": "Mirror Shield (Demon)",
+"verbs": [
+"Wash Up"
+],
+"need": "hygiene",
+"rate": 12.0,
+"duration": 6.0
+},
+"AH_PROP_Cabinet_Demon_v01.glb": {
+"name": "Cabinet (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_Armchair_v01.glb": {
+"name": "Armchair (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Rug_Skeleton_v01.glb": {
+"name": "Rug (Skeleton)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_ShowerStall_v01.glb": {
+"name": "Shower Stall (Demon)",
+"verbs": [
+"Wash Up"
+],
+"need": "hygiene",
+"rate": 12.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_ChandelierCyan_v01.glb": {
+"name": "Chandelier Cyan (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_LampGlobe_Human_v01.glb": {
+"name": "Lamp Globe (Human)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Desk_Human_v01.glb": {
+"name": "Desk (Human)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Cheap_Chestplate_v01.glb": {
+"name": "Chestplate",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Fridge_Zombie_v01.glb": {
+"name": "Fridge (Zombie)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_ChandelierEgg_v01.glb": {
+"name": "Chandelier Egg (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cheap_Chandelier_v01.glb": {
+"name": "Chandelier",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_StoveFlame_v01.glb": {
+"name": "Stove Flame (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_VanityCabinet_v01.glb": {
+"name": "Vanity Cabinet (Demon)",
+"verbs": [
+"Wash Up"
+],
+"need": "hygiene",
+"rate": 12.0,
+"duration": 6.0
+},
+"AH_PROP_Rug_Zombie_v01.glb": {
+"name": "Rug (Zombie)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Stool_Orc_v01.glb": {
+"name": "Stool (Orc)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Cheap_Daybed_v01.glb": {
+"name": "Daybed",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_Lamp_Skeleton_v01.glb": {
+"name": "Lamp (Skeleton)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_LampGlobe_Orc_v01.glb": {
+"name": "Lamp Globe (Orc)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_LampOrb_v01.glb": {
+"name": "Lamp Orb (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cheap_Bed_v01.glb": {
+"name": "Bed",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_TV_Skeleton_v01.glb": {
+"name": "T V (Skeleton)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_LampGlobe_Skeleton_v01.glb": {
+"name": "Lamp Globe (Skeleton)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cabinet_Zombie_v01.glb": {
+"name": "Cabinet (Zombie)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Armchair_Skeleton_v01.glb": {
+"name": "Armchair (Skeleton)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_Stool_v01.glb": {
+"name": "Stool (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Stove_Skeleton_v01.glb": {
+"name": "Stove (Skeleton)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Bed_Skeleton_v01.glb": {
+"name": "Bed (Skeleton)",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_TV_Zombie_v01.glb": {
+"name": "T V (Zombie)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_TV_Demon_v01.glb": {
+"name": "T V (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_HighBackChair_v01.glb": {
+"name": "High Back Chair (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Cheap_Armchair_v01.glb": {
+"name": "Armchair",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_NightstandLamp_Orc_v01.glb": {
+"name": "Nightstand Lamp (Orc)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Ottoman_Skeleton_v01.glb": {
+"name": "Ottoman (Skeleton)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Stool_Zombie_v01.glb": {
+"name": "Stool (Zombie)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_CrestRail_Demon_v01.glb": {
+"name": "Crest Rail (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Nightstand_Zombie_v01.glb": {
+"name": "Nightstand (Zombie)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_FridgeTall_v01.glb": {
+"name": "Fridge Tall (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Bed_Human_v01.glb": {
+"name": "Bed (Human)",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_Stool_Human_v01.glb": {
+"name": "Stool (Human)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Dresser_Demon_v01.glb": {
+"name": "Dresser (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Bed_Demon_v01.glb": {
+"name": "Bed (Demon)",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_Stove_Human_v01.glb": {
+"name": "Stove (Human)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_EspressoBeast_v01.glb": {
+"name": "Espresso Beast (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_ChestTV_v01.glb": {
+"name": "Chest T V (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Armchair_Orc_v01.glb": {
+"name": "Armchair (Orc)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Nightstand_Orc_v01.glb": {
+"name": "Nightstand (Orc)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cheap_ChestOfDrawers_v01.glb": {
+"name": "Chest Of Drawers",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Rug_Demon_v01.glb": {
+"name": "Rug (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_TV_Human_v01.glb": {
+"name": "T V (Human)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Headboard_Demon_v01.glb": {
+"name": "Headboard (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Stove_Demon_v01.glb": {
+"name": "Stove (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Cabinet_Skeleton_v01.glb": {
+"name": "Cabinet (Skeleton)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_NightstandLamp_Demon_v01.glb": {
+"name": "Nightstand Lamp (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Armchair_Human_v01.glb": {
+"name": "Armchair (Human)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_Throne_v01.glb": {
+"name": "Throne (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_StoveCreature_v01.glb": {
+"name": "Stove Creature (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_RoundTable_v01.glb": {
+"name": "Round Table (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Desk_Demon_v01.glb": {
+"name": "Desk (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_DisplayShelf_v01.glb": {
+"name": "Display Shelf (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cheap_Helmet_v01.glb": {
+"name": "Helmet",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Stool_Skeleton_v01.glb": {
+"name": "Stool (Skeleton)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Stool_Demon_v01.glb": {
+"name": "Stool (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Cheap_PicnicTable_v01.glb": {
+"name": "Picnic Table",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Lamp_Demon_v01.glb": {
+"name": "Lamp (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cheap_Coffeemaker_v01.glb": {
+"name": "Coffeemaker",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_Tub_v01.glb": {
+"name": "Tub (Demon)",
+"verbs": [
+"Wash Up"
+],
+"need": "hygiene",
+"rate": 12.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_CrackleCrate_v01.glb": {
+"name": "Crackle Crate (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Desk_Skeleton_v01.glb": {
+"name": "Desk (Skeleton)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Armchair_Demon_v01.glb": {
+"name": "Armchair (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Fridge_Demon_v01.glb": {
+"name": "Fridge (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Ottoman_Zombie_v01.glb": {
+"name": "Ottoman (Zombie)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_LampGlobe_Zombie_v01.glb": {
+"name": "Lamp Globe (Zombie)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Footboard_Demon_v01.glb": {
+"name": "Footboard (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_StoveHearth_v01.glb": {
+"name": "Stove Hearth (Demon)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_Desk_v01.glb": {
+"name": "Desk (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Cabinet_Orc_v01.glb": {
+"name": "Cabinet (Orc)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_Loveseat_v01.glb": {
+"name": "Loveseat (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Rug_Human_v01.glb": {
+"name": "Rug (Human)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Bed_Zombie_v01.glb": {
+"name": "Bed (Zombie)",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_NightstandLamp_Zombie_v01.glb": {
+"name": "Nightstand Lamp (Zombie)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_MirrorCracked_v01.glb": {
+"name": "Mirror Cracked (Demon)",
+"verbs": [
+"Wash Up"
+],
+"need": "hygiene",
+"rate": 12.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_Bed_v01.glb": {
+"name": "Bed (Demon)",
+"verbs": [
+"Sleep",
+"Nap"
+],
+"need": "energy",
+"rate": 8.0,
+"duration": 14.0
+},
+"AH_PROP_Nightstand_Human_v01.glb": {
+"name": "Nightstand (Human)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Lamp_Zombie_v01.glb": {
+"name": "Lamp (Zombie)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Stove_Zombie_v01.glb": {
+"name": "Stove (Zombie)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+},
+"AH_PROP_Ottoman_Human_v01.glb": {
+"name": "Ottoman (Human)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_LampGlobe_Demon_v01.glb": {
+"name": "Lamp Globe (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cheap_BakersRack_v01.glb": {
+"name": "Bakers Rack",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Rug_Orc_v01.glb": {
+"name": "Rug (Orc)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Lamp_Orc_v01.glb": {
+"name": "Lamp (Orc)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_EggVesselTall_v01.glb": {
+"name": "Egg Vessel Tall (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Nightstand_Demon_v01.glb": {
+"name": "Nightstand (Demon)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Cabinet_Human_v01.glb": {
+"name": "Cabinet (Human)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_PicnicTable_v01.glb": {
+"name": "Picnic Table (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Demon_PicnicBench_v01.glb": {
+"name": "Picnic Bench (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "social",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Lamp_Human_v01.glb": {
+"name": "Lamp (Human)",
+"verbs": [
+"Admire"
+],
+"need": "fun",
+"rate": 4.0,
+"duration": 4.0
+},
+"AH_PROP_Demon_WritingChair_v01.glb": {
+"name": "Writing Chair (Demon)",
+"verbs": [
+"Sit"
+],
+"need": "energy",
+"rate": 5.0,
+"duration": 6.0
+},
+"AH_PROP_Fridge_Human_v01.glb": {
+"name": "Fridge (Human)",
+"verbs": [
+"Grab a Snack",
+"Cook"
+],
+"need": "hunger",
+"rate": 10.0,
+"duration": 6.0
+}
+},
+"prices": {
+"currency": "Ash Coins",
+"currency_short": "AC",
+"default_sell_ratio": 0.5,
+"fallback_buy": 300,
+"tiers": {
+"consumable": 15,
+"food": 25,
+"meal": 45,
+"small_decor": 150,
+"decor": 350,
+"small_furniture": 450,
+"furniture": 900,
+"appliance": 1400,
+"big_furniture": 2200,
+"luxury": 4500,
+"structure": 6500,
+"pet": 1200,
+"raid_light": 2500,
+"raid_heavy": 5000,
+"gear_light": 800,
+"gear_heavy": 3500,
+"service": 60
+},
+"category_defaults": {
+"yard_decor": "decor",
+"furniture_cheap": "small_furniture",
+"furniture_demon_set": "furniture",
+"furniture_orc": "furniture",
+"furniture_human": "furniture",
+"furniture_build": "furniture",
+"gear": "gear_light",
+"pets": "pet"
+},
+"items": {
+"farm:plot": {
+"category": "farm",
+"tier": "furniture",
+"buy": 40,
+"sell": 20,
+"name": "Farm plot"
+},
+"lamp": {
+"category": "yard_decor",
+"tier": "decor",
+"name": "Lamp"
+},
+"hearth": {
+"category": "yard_decor",
+"tier": "furniture",
+"name": "Hearth"
+},
+"flowers": {
+"category": "yard_decor",
+"tier": "small_decor",
+"name": "Flower Box"
+},
+"bench": {
+"category": "yard_decor",
+"tier": "small_furniture",
+"name": "Bench"
+},
+"compost": {
+"category": "yard_decor",
+"tier": "small_decor",
+"name": "Compost bin"
+},
+"dummy": {
+"category": "yard_decor",
+"tier": "small_furniture",
+"name": "Training dummy"
+},
+"ward": {
+"category": "raid_props",
+"tier": "raid_light",
+"name": "Ward stone"
+},
+"turret": {
+"category": "raid_props",
+"tier": "raid_heavy",
+"name": "Turret"
+},
+"pet:Turtle": {
+"category": "pets",
+"tier": "pet",
+"name": "Turtle companion"
+},
+"pet:Dog": {
+"category": "pets",
+"tier": "pet",
+"name": "Dog companion"
+},
+"pet:Stag": {
+"category": "pets",
+"tier": "pet",
+"name": "Stag companion"
+},
+"pet:Doe": {
+"category": "pets",
+"tier": "pet",
+"name": "Doe companion"
+},
+"evening:Armchair": {
+"category": "furniture_demon_set",
+"tier": "furniture"
+},
+"evening:Bed": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:ChandelierCyan": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:ChandelierEgg": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:ChestTV": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:ClawMachine": {
+"category": "furniture_demon_set",
+"tier": "luxury"
+},
+"evening:CoffeeTable": {
+"category": "furniture_demon_set",
+"tier": "furniture"
+},
+"evening:ConsoleTable": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:CrackleCrate": {
+"category": "furniture_demon_set",
+"tier": "furniture"
+},
+"evening:Desk": {
+"category": "furniture_demon_set",
+"tier": "furniture"
+},
+"evening:DisplayShelf": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:EggVesselLow": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:EggVesselTall": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:EspressoBeast": {
+"category": "furniture_demon_set",
+"tier": "luxury"
+},
+"evening:FirePit": {
+"category": "furniture_demon_set",
+"tier": "furniture"
+},
+"evening:FridgeSpiked": {
+"category": "furniture_demon_set",
+"tier": "appliance"
+},
+"evening:FridgeTall": {
+"category": "furniture_demon_set",
+"tier": "appliance"
+},
+"evening:HighBackChair": {
+"category": "furniture_demon_set",
+"tier": "furniture"
+},
+"evening:LampBranches": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:LampOrb": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:Loveseat": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:MirrorCracked": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:MirrorOval": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:MirrorShield": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:PicnicBench": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:PicnicTable": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:RoundTable": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:ShowerStall": {
+"category": "furniture_demon_set",
+"tier": "luxury"
+},
+"evening:SofaWide": {
+"category": "furniture_demon_set",
+"tier": "luxury"
+},
+"evening:StackedOrbs": {
+"category": "furniture_demon_set",
+"tier": "decor"
+},
+"evening:Stool": {
+"category": "furniture_demon_set",
+"tier": "small_furniture"
+},
+"evening:StoveCreature": {
+"category": "furniture_demon_set",
+"tier": "appliance"
+},
+"evening:StoveFlame": {
+"category": "furniture_demon_set",
+"tier": "appliance"
+},
+"evening:StoveHearth": {
+"category": "furniture_demon_set",
+"tier": "appliance"
+},
+"evening:Throne": {
+"category": "furniture_demon_set",
+"tier": "luxury"
+},
+"evening:Toilet": {
+"category": "furniture_demon_set",
+"tier": "appliance"
+},
+"evening:Tub": {
+"category": "furniture_demon_set",
+"tier": "luxury"
+},
+"evening:VanityCabinet": {
+"category": "furniture_demon_set",
+"tier": "big_furniture"
+},
+"evening:WritingChair": {
+"category": "furniture_demon_set",
+"tier": "furniture"
+},
+"evening:FenceCorner": {
+"category": "yard_demon_set",
+"tier": "small_decor"
+},
+"evening:FenceGate": {
+"category": "yard_demon_set",
+"tier": "small_decor"
+},
+"evening:FencePanel": {
+"category": "yard_demon_set",
+"tier": "small_decor"
+},
+"evening:FlowerClump": {
+"category": "yard_demon_set",
+"tier": "small_decor"
+},
+"evening:GazeboCrystal": {
+"category": "yard_demon_set",
+"tier": "structure"
+},
+"evening:GazeboWood": {
+"category": "yard_demon_set",
+"tier": "structure"
+},
+"evening:Planter": {
+"category": "yard_demon_set",
+"tier": "small_decor"
+},
+"evening:Shrub": {
+"category": "yard_demon_set",
+"tier": "small_decor"
+},
+"evening:TreeCrystal": {
+"category": "yard_demon_set",
+"tier": "decor"
+},
+"evening:TreeTwisted": {
+"category": "yard_demon_set",
+"tier": "decor"
+},
+"cheap:Helmet": {
+"category": "furniture_cheap",
+"tier": "small_decor"
+},
+"cheap:Firepit": {
+"category": "furniture_cheap",
+"tier": "small_decor"
+},
+"cheap:PicnicTable": {
+"category": "furniture_cheap",
+"tier": "small_furniture"
+},
+"cheap:Armchair": {
+"category": "furniture_cheap",
+"tier": "small_furniture"
+},
+"cheap:Bed": {
+"category": "furniture_cheap",
+"tier": "furniture"
+},
+"cheap:ArmorStand": {
+"category": "furniture_cheap",
+"tier": "small_furniture"
+},
+"cheap:BakersRack": {
+"category": "furniture_cheap",
+"tier": "small_furniture"
+},
+"cheap:TV": {
+"category": "furniture_cheap",
+"tier": "small_furniture"
+},
+"cheap:Chestplate": {
+"category": "furniture_cheap",
+"tier": "small_decor"
+},
+"cheap:ChestOfDrawers": {
+"category": "furniture_cheap",
+"tier": "small_furniture"
+},
+"cheap:Chandelier": {
+"category": "furniture_cheap",
+"tier": "small_decor"
+},
+"cheap:Coffeemaker": {
+"category": "furniture_cheap",
+"tier": "small_decor"
+},
+"cheap:Daybed": {
+"category": "furniture_cheap",
+"tier": "furniture"
+},
+"furniture:orc:Armchair": {
+"category": "furniture_orc",
+"tier": "furniture"
+},
+"furniture:orc:Bed": {
+"category": "furniture_orc",
+"tier": "big_furniture"
+},
+"furniture:orc:Cabinet": {
+"category": "furniture_orc",
+"tier": "furniture"
+},
+"furniture:orc:Desk": {
+"category": "furniture_orc",
+"tier": "furniture"
+},
+"furniture:orc:Fridge": {
+"category": "furniture_orc",
+"tier": "appliance"
+},
+"furniture:orc:Lamp": {
+"category": "furniture_orc",
+"tier": "decor"
+},
+"furniture:orc:LampGlobe": {
+"category": "furniture_orc",
+"tier": "decor"
+},
+"furniture:orc:Nightstand": {
+"category": "furniture_orc",
+"tier": "small_furniture"
+},
+"furniture:orc:NightstandLamp": {
+"category": "furniture_orc",
+"tier": "small_furniture"
+},
+"furniture:orc:Ottoman": {
+"category": "furniture_orc",
+"tier": "small_furniture"
+},
+"furniture:orc:Rug": {
+"category": "furniture_orc",
+"tier": "decor"
+},
+"furniture:orc:Stool": {
+"category": "furniture_orc",
+"tier": "small_furniture"
+},
+"furniture:orc:Stove": {
+"category": "furniture_orc",
+"tier": "appliance"
+},
+"furniture:orc:TV": {
+"category": "furniture_orc",
+"tier": "furniture"
+},
+"furniture:human:Armchair": {
+"category": "furniture_human",
+"tier": "furniture"
+},
+"furniture:human:Bed": {
+"category": "furniture_human",
+"tier": "big_furniture"
+},
+"furniture:human:Cabinet": {
+"category": "furniture_human",
+"tier": "furniture"
+},
+"furniture:human:Desk": {
+"category": "furniture_human",
+"tier": "furniture"
+},
+"furniture:human:Fridge": {
+"category": "furniture_human",
+"tier": "appliance"
+},
+"furniture:human:Lamp": {
+"category": "furniture_human",
+"tier": "decor"
+},
+"furniture:human:LampGlobe": {
+"category": "furniture_human",
+"tier": "decor"
+},
+"furniture:human:Nightstand": {
+"category": "furniture_human",
+"tier": "small_furniture"
+},
+"furniture:human:NightstandLamp": {
+"category": "furniture_human",
+"tier": "small_furniture"
+},
+"furniture:human:Ottoman": {
+"category": "furniture_human",
+"tier": "small_furniture"
+},
+"furniture:human:Rug": {
+"category": "furniture_human",
+"tier": "decor"
+},
+"furniture:human:Stool": {
+"category": "furniture_human",
+"tier": "small_furniture"
+},
+"furniture:human:Stove": {
+"category": "furniture_human",
+"tier": "appliance"
+},
+"furniture:human:TV": {
+"category": "furniture_human",
+"tier": "furniture"
+},
+"so:so_bed": {
+"category": "furniture_build",
+"tier": "big_furniture",
+"name": "Bed"
+},
+"so:so_fridge": {
+"category": "furniture_build",
+"tier": "appliance",
+"name": "Fridge"
+},
+"so:so_shower": {
+"category": "furniture_build",
+"tier": "appliance",
+"name": "Shower"
+},
+"so:so_school_desk": {
+"category": "furniture_build",
+"tier": "small_furniture",
+"name": "School desk"
+},
+"war_armor": {
+"category": "gear",
+"tier": "gear_heavy",
+"name": "Battle armor"
+},
+"work_hammer": {
+"category": "gear",
+"tier": "gear_light",
+"name": "Forge hammer"
+},
+"weapon:Sword": {
+"category": "gear",
+"tier": "gear_light",
+"name": "Sword"
+},
+"weapon:Spear": {
+"category": "gear",
+"tier": "gear_light",
+"name": "Spear"
+},
+"weapon:Axe": {
+"category": "gear",
+"tier": "gear_light",
+"name": "Axe"
+},
+"weapon:Musket": {
+"category": "gear",
+"tier": "gear_heavy",
+"name": "Musket"
+},
+"weapon:Blunderbuss": {
+"category": "gear",
+"tier": "gear_heavy",
+"name": "Blunderbuss"
+},
+"store:beer": {
+"category": "convenience",
+"tier": "consumable",
+"buy": 12,
+"name": "Beer"
+},
+"store:cigarettes": {
+"category": "convenience",
+"tier": "consumable",
+"buy": 14,
+"name": "Cigarettes"
+},
+"store:cigars": {
+"category": "convenience",
+"tier": "consumable",
+"buy": 22,
+"name": "Cigars"
+},
+"store:rolling_papers": {
+"category": "convenience",
+"tier": "consumable",
+"buy": 5,
+"name": "Rolling papers"
+},
+"store:snacks": {
+"category": "convenience",
+"tier": "consumable",
+"buy": 8,
+"name": "Snacks"
+},
+"grocery:bread": {
+"category": "grocery",
+"tier": "food",
+"buy": 10,
+"name": "Bread"
+},
+"grocery:eggs": {
+"category": "grocery",
+"tier": "food",
+"buy": 14,
+"name": "Eggs"
+},
+"grocery:produce": {
+"category": "grocery",
+"tier": "food",
+"buy": 18,
+"name": "Fresh produce"
+},
+"grocery:cheese": {
+"category": "grocery",
+"tier": "food",
+"buy": 22,
+"name": "Cheese"
+},
+"grocery:roast": {
+"category": "grocery",
+"tier": "food",
+"buy": 45,
+"name": "Roast"
+},
+"grocery:coffee": {
+"category": "grocery",
+"tier": "food",
+"buy": 12,
+"name": "Coffee"
+},
+"ingredient:ward_salt": {
+"category": "ingredients",
+"tier": "consumable",
+"buy": 20,
+"name": "Ward-salt"
+},
+"ingredient:ridgehoney": {
+"category": "ingredients",
+"tier": "consumable",
+"buy": 20,
+"name": "Ridgehoney"
+},
+"meal:restaurant": {
+"category": "meals",
+"tier": "meal",
+"name": "Restaurant meal"
+},
+"meal:tavern": {
+"category": "meals",
+"tier": "meal",
+"name": "Tavern meal"
+},
+"service:room_care": {
+"category": "services",
+"tier": "service",
+"name": "Room care"
+},
+"bakery:loaf": {
+"category": "bakery",
+"tier": "food",
+"name": "Fresh loaf",
+"buy": 12
+},
+"bakery:pastry": {
+"category": "bakery",
+"tier": "food",
+"name": "Pastry",
+"buy": 9
+},
+"bakery:pie": {
+"category": "bakery",
+"tier": "food",
+"name": "Whole pie",
+"buy": 40
+},
+"florist:bouquet": {
+"category": "florist",
+"tier": "small_decor",
+"name": "Bouquet",
+"buy": 35
+},
+"florist:potted_plant": {
+"category": "florist",
+"tier": "small_decor",
+"name": "Potted plant",
+"buy": 60
+},
+"service:gift": {
+"category": "services",
+"tier": "service",
+"name": "Gift",
+"buy": 75
+},
+"service:clinic_visit": {
+"category": "services",
+"tier": "service",
+"name": "Clinic visit",
+"buy": 120
+}
+},
+"shops": {
+"grocery": {
+"title": "Grocery Store",
+"body": "Food for the house. Each item fills Hunger and goes in your pack.",
+"stock": [
+"grocery:bread",
+"grocery:eggs",
+"grocery:produce",
+"grocery:cheese",
+"grocery:roast",
+"grocery:coffee"
+],
+"fills": {
+"grocery:bread": {
+"hunger": 10
+},
+"grocery:eggs": {
+"hunger": 12
+},
+"grocery:produce": {
+"hunger": 14
+},
+"grocery:cheese": {
+"hunger": 12,
+"fun": 2
+},
+"grocery:roast": {
+"hunger": 28,
+"comfort": 4
+},
+"grocery:coffee": {
+"sleep": 6,
+"fun": 2
+}
+},
+"action_fills_note": "fills use existing needs only"
+},
+"pawn_shop": {
+"title": "Pawn Shop",
+"body": "Buy second-hand gear, or sell what's in your pack for the listed sell price.",
+"stock": [
+"work_hammer",
+"war_armor",
+"weapon:Sword",
+"weapon:Spear",
+"weapon:Axe"
+]
+},
+"bakery": {
+"title": "Bakery",
+"body": "Fresh bakes. Each fills Hunger and goes in your pack.",
+"stock": [
+"bakery:loaf",
+"bakery:pastry",
+"bakery:pie"
+],
+"fills": {
+"bakery:loaf": {
+"hunger": 12
+},
+"bakery:pastry": {
+"hunger": 8,
+"fun": 4
+},
+"bakery:pie": {
+"hunger": 26,
+"social": 4
+}
+}
+},
+"florist": {
+"title": "Florist",
+"body": "Flowers for the house or a friend. Goes in your pack.",
+"stock": [
+"florist:bouquet",
+"florist:potted_plant"
+],
+"fills": {
+"florist:bouquet": {
+"fun": 6,
+"social": 4
+},
+"florist:potted_plant": {
+"comfort": 6
+}
+}
+},
+"blacksmith": {
+"title": "Blacksmith Shop",
+"body": "New tools and armor. Goes in your pack; the Pawn Shop buys it back.",
+"stock": [
+"work_hammer",
+"war_armor",
+"weapon:Sword",
+"weapon:Spear",
+"weapon:Axe",
+"weapon:Musket",
+"weapon:Blunderbuss"
+]
+},
+"convenience": {
+"title": "Convenience Store",
+"body": "For sale. Each purchase fills an existing need and goes in your pack.",
+"stock": [
+"store:beer",
+"store:cigarettes",
+"store:cigars",
+"store:rolling_papers",
+"store:snacks"
+],
+"fills": {
+"store:beer": {
+"fun": 8,
+"comfort": 4
+},
+"store:cigarettes": {
+"fun": 6
+},
+"store:cigars": {
+"fun": 8,
+"comfort": 2
+},
+"store:rolling_papers": {
+"fun": 3
+},
+"store:snacks": {
+"hunger": 12
+}
+}
+}
+}
+}
+}
