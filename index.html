@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ashmore Hollow — browser</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:#1a1520;overflow:hidden;font-family:system-ui,sans-serif;color:#f5e9d8;user-select:none}
+  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #ui{position:fixed;inset:0;pointer-events:none}
+  #ui>*{pointer-events:auto}
+  .hud{position:fixed;inset:0;pointer-events:none}.hud>*{pointer-events:auto}
+  .topleft{position:absolute;left:12px;top:10px;background:rgba(24,16,30,.78);padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.5;min-width:150px}
+  .bar{position:relative;height:14px;background:#3a2a40;border-radius:7px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#e0953a}
+  .bar span{position:absolute;left:6px;top:-1px;font-size:11px}
+  .topright{position:absolute;right:12px;top:10px;text-align:right}
+  .dropdown{margin-top:4px;background:rgba(24,16,30,.92);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:180px}
+  .dropdown[hidden],[hidden]{display:none!important}
+  .btn{font:inherit;color:#f5e9d8;background:#5a3a6a;border:1px solid #8a6aa0;border-radius:8px;padding:7px 12px;cursor:pointer;margin:3px 0;text-align:left}
+  .btn:hover{background:#7a4f8d}.btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.big{font-size:20px;padding:12px 28px;text-align:center}
+  .btn.pick.sel{background:#c0652b;border-color:#ffb078}
+  #prompt{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(24,16,30,.85);padding:8px 16px;border-radius:20px;font-size:15px}
+  #toasts{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+  .toast{background:rgba(24,16,30,.88);padding:6px 14px;border-radius:14px;font-size:14px}
+  #banner{position:absolute;left:50%;top:30%;transform:translateX(-50%);text-align:center;font-size:26px;background:rgba(24,16,30,.7);padding:14px 30px;border-radius:14px;pointer-events:none}
+  .card{background:rgba(24,16,30,.9);border-radius:12px;padding:10px 14px}
+  .crop{position:absolute;left:12px;bottom:12px;max-width:340px;font-size:14px}.crop small{opacity:.8}
+  .panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);min-width:320px;max-width:min(92vw,460px);max-height:84vh;overflow:auto;z-index:20}
+  .panel.ghosted{top:auto;bottom:10px;transform:translateX(-50%);opacity:.9}
+  .panel h3{margin:0 0 8px}.panel h4{margin:10px 0 4px}.panel .body{display:flex;flex-direction:column}.closeBtn{margin-top:10px;align-self:flex-end}
+  .row{display:flex;gap:8px;flex-wrap:wrap}.volrow{margin:6px 0}
+  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#3d2a4f,#14101a);z-index:30}
+  .logo{font-size:clamp(34px,7vw,72px);letter-spacing:.08em;color:#ffcf9b;text-shadow:0 4px 0 #6a2f2a}.sub{opacity:.8}.hint{opacity:.6;font-size:13px;max-width:80vw;text-align:center}
+  .dialogue{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(92vw,640px);background:rgba(24,16,30,.94);border:1px solid #8a6aa0;border-radius:14px;padding:12px 16px;z-index:25}
+  .dialogue .who{font-weight:700;color:#ffb078;margin-bottom:4px}.dialogue .text{min-height:44px;font-size:16px;line-height:1.4}.dialogue .opts{display:flex;flex-direction:column;margin-top:8px}
+  #speechBubble{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:rgba(255,248,230,.95);color:#2a1d2e;padding:8px 14px;border-radius:14px;max-width:70vw;pointer-events:none}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#14101a;z-index:50;font-size:18px}
+  .ah-volume{color:#f5e9d8}
+</style></head>
+<body>
+<canvas id="gl"></canvas><div id="ui"></div><div id="loading">Loading Ashmore Hollow…</div>
+<script type="module" src="./src/app.js"></script>
+</body></html>

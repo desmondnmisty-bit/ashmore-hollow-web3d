@@ -1,0 +1,103 @@
+{
+ "crops": [
+  {
+   "id": "turnip",
+   "display_name": "Turnip",
+   "blurb": "Quick and hardy. Two days from seed to supper.",
+   "grow_days": 2,
+   "water_per_day": 1,
+   "dry_days_before_wilt": 2,
+   "seed_price": 6,
+   "sell_price": 14,
+   "yield_amount": 3,
+   "hunger_value": 11,
+   "leaf_color": "#579e4c",
+   "fruit_color": "#e0bddb",
+   "fruit_size": 0.17,
+   "blight_chance": 0,
+   "blight_days_before_wilt": 3,
+   "drought_tolerant": false
+  },
+  {
+   "id": "carrot",
+   "display_name": "Carrot",
+   "blurb": "Sweet roots that sell well at the Grocery Store.",
+   "grow_days": 3,
+   "water_per_day": 1,
+   "dry_days_before_wilt": 2,
+   "seed_price": 9,
+   "sell_price": 20,
+   "yield_amount": 3,
+   "hunger_value": 13,
+   "leaf_color": "#4ca847",
+   "fruit_color": "#f28529",
+   "fruit_size": 0.15,
+   "blight_chance": 0,
+   "blight_days_before_wilt": 3,
+   "drought_tolerant": false
+  },
+  {
+   "id": "ember_pepper",
+   "display_name": "Ember Pepper",
+   "blurb": "A demon-village favorite. Drought will not scare it.",
+   "grow_days": 4,
+   "water_per_day": 1,
+   "dry_days_before_wilt": 2,
+   "seed_price": 18,
+   "sell_price": 52,
+   "yield_amount": 3,
+   "hunger_value": 14,
+   "leaf_color": "#47803d",
+   "fruit_color": "#db241a",
+   "fruit_size": 0.16,
+   "drought_tolerant": true,
+   "blight_chance": 0,
+   "blight_days_before_wilt": 3
+  },
+  {
+   "id": "wheat",
+   "display_name": "Wheat",
+   "blurb": "Slow but forgiving. Dry spells barely bother it.",
+   "grow_days": 4,
+   "water_per_day": 1,
+   "dry_days_before_wilt": 3,
+   "seed_price": 12,
+   "sell_price": 30,
+   "yield_amount": 4,
+   "hunger_value": 8,
+   "leaf_color": "#c7b24c",
+   "fruit_color": "#ebcc6b",
+   "fruit_size": 0.12,
+   "drought_tolerant": true,
+   "blight_chance": 0,
+   "blight_days_before_wilt": 3
+  },
+  {
+   "id": "pumpkin",
+   "display_name": "Pumpkin",
+   "blurb": "Thirsty and slow, and worth the wait. A full meal.",
+   "grow_days": 5,
+   "water_per_day": 2,
+   "dry_days_before_wilt": 2,
+   "seed_price": 24,
+   "sell_price": 70,
+   "yield_amount": 2,
+   "hunger_value": 28,
+   "leaf_color": "#4c853d",
+   "fruit_color": "#f2801f",
+   "fruit_size": 0.34,
+   "blight_chance": 0,
+   "blight_days_before_wilt": 3,
+   "drought_tolerant": false
+  }
+ ],
+ "starter_seeds": {
+  "turnip": 4,
+  "carrot": 2
+ },
+ "plot": {
+  "cost": 40,
+  "refund": 20
+ },
+ "start_coin": 20000
+}
