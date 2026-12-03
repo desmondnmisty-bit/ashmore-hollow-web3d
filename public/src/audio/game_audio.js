@@ -7,7 +7,7 @@
 import { AudioManager, dbToGain } from './AudioManager.js';
 import { CFG } from '../config.js';
 
-const ASSET = new URL('../../audio/', import.meta.url).href;
+const ASSET = new URL('audio/', document.baseURI).href;
 
 function pickExt() {
   try {
