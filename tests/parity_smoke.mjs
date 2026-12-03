@@ -24,7 +24,7 @@ await ev(() => { window.__AH.camOverride = null; });
 const ids = JSON.parse(process.env.ROOMS || '["home","green","rune","tavern"]');
 for (const id of ids) {
   await ev(async (id) => { const A = window.__AH; if (A.inside) A.exitBuilding(); await A.enterBuilding(A.world.buildings.get(id)); for (let i = 0; i < 30; i++) A.frame(0.03); }, id);
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(900);
   await shot('interior_' + id, 13);
 }
 console.log(JSON.stringify(await ev(() => { const A = window.__AH; return { buildings: [...A.world.buildings.keys()], rooms: [...A.interiors.rooms.values()].map((r) => [r.id, r.pieces.length, r.smart.length]), errors: A.errors }; })));

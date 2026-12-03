@@ -234,7 +234,7 @@ async function boot() {
       A.interiors.setDoor(R, false, false);
       for (const r of A.interiors.rooms.values()) r.group.visible = r === R;
       A.inside = R; player.pos.copy(R.spawn); player.yaw = Math.PI; player.root.rotation.y = Math.PI;
-      A.outYaw = cam.yaw; cam.yaw = 0; A.camInit = false; bus.emit('entered_building', b.id); ui.refreshHud();
+      A.outYaw = cam.yaw; cam.yaw = 0.35; A.camInit = false; bus.emit('entered_building', b.id); ui.refreshHud();
     } catch (e) { console.error(e); errors.push(String(e)); }
     setTimeout(() => { fade.style.opacity = '0'; A.entering = false; }, 120);
   }
@@ -303,7 +303,7 @@ async function boot() {
     }
     A.time = (A.time || 0) + dt; for (const f of world.animated) f(A.time);
     focus.set(player.pos.x, A.inside ? 0.8 : 1.5, player.pos.z);
-    const camDist = A.inside ? 10.5 : cam.dist, camPitch = A.inside ? 0.98 : cam.pitch;
+    const camDist = A.inside ? 10 : cam.dist, camPitch = A.inside ? 1.08 : cam.pitch;
     const cp = Math.cos(camPitch), want = new THREE.Vector3(focus.x + Math.sin(cam.yaw) * cp * camDist, focus.y + Math.sin(camPitch) * camDist, focus.z + Math.cos(cam.yaw) * cp * camDist);
     if (!A.camInit) { cam.pos.copy(want); A.camInit = true; }
     cam.pos.lerp(want, 1 - Math.exp(-9 * dt));       // camera smoothing
