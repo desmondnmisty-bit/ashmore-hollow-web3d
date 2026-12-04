@@ -1,0 +1,9 @@
+# Ashmore Hollow — browser build (Godot HTML5 export)
+
+Play: https://desmondnmisty-bit.github.io/ashmore-hollow-web3d/
+
+This is a Godot 4.7.2 web export of the Ashmore Hollow Godot project (branch `ah-combined-1203`, commit da7fcb71: rig + animation pass, footsteps, audio rules, town theme, raid music, farm module, on top of main).
+Compatibility renderer, single-threaded (no SharedArrayBuffer / COOP-COEP needed on GitHub Pages), world textures capped at 256 px, music at 64 kbps.
+The 170 MB game `.pck` is split into parts under GitHub's 100 MB file limit and joined by the page loader. First load is about 210 MB; use a desktop browser and click once to turn on sound.
+
+The previous three.js port (deployed site + its source) is preserved at tag `threejs-backup-1203`.
