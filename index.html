@@ -127,7 +127,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":96165940,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":100105156,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -216,7 +216,7 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		(async function () {
-			const PARTS = 2, TOTAL = 96165940, TRIES = 3;
+			const PARTS = 2, TOTAL = 100105156, TRIES = 3;
 			const statusText = document.getElementById('status-text');
 			const mb = (b) => (b / 1048576).toFixed(1);
 			let buf = new Uint8Array(TOTAL); let off = 0;
@@ -266,6 +266,27 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	
+		<style>
+#ah-fiction-footer {
+	position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; z-index: 2;
+	background: #000; color: #b8aca2; text-align: center; padding: 5px 12px;
+	font: 11px/14px 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+}
+		</style>
+		<div id="ah-fiction-footer" role="contentinfo">This is a work of fiction. Names, characters, places and events are products of the author's imagination or are used fictitiously. Any resemblance to actual persons, living or dead, or actual events is purely coincidental.</div>
+		<script>
+(function () {
+	var f = document.getElementById('ah-fiction-footer');
+	function fit() {
+		var h = f ? f.offsetHeight : 0;
+		if (h !== window.__ahFooterH) { window.__ahFooterH = h; window.dispatchEvent(new Event('resize')); }
+	}
+	window.__ahFooterH = f ? f.offsetHeight : 0;
+	window.addEventListener('resize', fit);
+	window.addEventListener('load', fit);
+}());
+		</script>
+</body>
 </html>
 
