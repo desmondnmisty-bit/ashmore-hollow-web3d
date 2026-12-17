@@ -11,3 +11,4 @@ The previous three.js port (deployed site + its source) is preserved at tag `thr
 ## Current build (Dec 17)
 Godot 4.7.2 export of `ashmore-hollow-godot` branch `sims-life-farm-1217` (on top of `ashmore-fixes-1215`): Sims Life farming fixes (FARM travel button, farm box no longer overlaps the goals panel, two-tap plot placement on touch, Village NPC Kit plant/water/harvest animations retargeted onto the Sims), phone UI scaling (readable text, nothing under the joystick or button wheel), a "Back to <Sim>" camera button, and quick-tap-only "walk here" on touch. The page now unlocks sound on the first tap (or a TAP TO PLAY button when loading ends) so the cold open has sound.
 
+- Dec 17 (later): "Back to <Sim>" button hardened: fires on press, can't be swallowed by the phone controls, zooms back in if you zoomed far out, and drops a pink arrow + name tag over your Sim for a few seconds (visible through roofs). Desktop shortcut: H or Home.
