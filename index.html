@@ -125,9 +125,50 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<script>
+		// Sound: browsers keep a page silent until it has been tapped/clicked/keyed once. The cold
+		// open plays the moment the game starts, so the first tap (during loading, or on the
+		// TAP TO PLAY button) creates and unlocks an AudioContext, which is then handed to the
+		// engine when it asks for one.
+		window.AH_SOUND = (function () {
+			const AC = window.AudioContext || window.webkitAudioContext;
+			let ready = null, unlocked = false;
+			const waiters = [];
+			function unlock() {
+				if (unlocked) return;
+				unlocked = true;
+				try {
+					ready = new AC();
+					const b = ready.createBuffer(1, 1, 22050), s = ready.createBufferSource();
+					s.buffer = b; s.connect(ready.destination); s.start(0);
+					if (ready.resume) ready.resume().catch(function () {});
+				} catch (e) { ready = null; }
+				waiters.splice(0).forEach(function (f) { f(); });
+			}
+			['pointerdown', 'touchend', 'mousedown', 'keydown'].forEach(function (ev) {
+				window.addEventListener(ev, unlock, { capture: true, passive: true });
+			});
+			if (AC) {
+				const Wrapped = function (opts) {
+					let c = ready;
+					ready = null;
+					if (!c) c = new AC(opts);
+					window.__ahAudioCtx = c;
+					return c;
+				};
+				Wrapped.prototype = AC.prototype;
+				window.AudioContext = Wrapped;
+				if (window.webkitAudioContext) window.webkitAudioContext = Wrapped;
+			}
+			return {
+				get unlocked() { return unlocked; },
+				wait: function () { return unlocked ? Promise.resolve() : new Promise(function (r) { waiters.push(r); }); },
+			};
+		})();
+		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":109784232,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":109855684,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -216,7 +257,7 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		(async function () {
-			const PARTS = 2, TOTAL = 109784232, TRIES = 3;
+			const PARTS = 2, TOTAL = 109855684, TRIES = 3;
 			const statusText = document.getElementById('status-text');
 			const mb = (b) => (b / 1048576).toFixed(1);
 			let buf = new Uint8Array(TOTAL); let off = 0;
@@ -260,6 +301,18 @@ const engine = new Engine(GODOT_CONFIG);
 			buf.toString = function () { return 'index.pck'; };
 			await engine.preloadFile(buf, 'index.pck');
 			buf = null;
+			if (!window.AH_SOUND.unlocked) {
+				// One tap first, so the cold open has sound.
+				statusText.textContent = 'Ready!';
+				const play = document.createElement('button');
+				play.id = 'ah-play';
+				play.textContent = 'TAP TO PLAY';
+				play.style.cssText = 'margin-top:14px;padding:16px 34px;font:700 20px/1 "Noto Sans",Arial,sans-serif;letter-spacing:.06em;color:#fff;background:#d4146e;border:2px solid #f3c6dc;border-radius:12px;cursor:pointer;pointer-events:auto;';
+				statusText.parentNode.insertBefore(play, statusText.nextSibling);
+				await window.AH_SOUND.wait();
+				play.remove();
+				statusText.textContent = 'Starting the game…';
+			}
 			await engine.start({ args: ['--main-pack', 'index.pck'] });
 			setStatusMode('hidden');
 		})().catch(displayFailureNotice);

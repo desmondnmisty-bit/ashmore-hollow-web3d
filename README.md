@@ -7,3 +7,7 @@ Compatibility renderer, single-threaded (no SharedArrayBuffer / COOP-COEP needed
 The 170 MB game `.pck` is split into parts under GitHub's 100 MB file limit and joined by the page loader. First load is about 210 MB; use a desktop browser and click once to turn on sound.
 
 The previous three.js port (deployed site + its source) is preserved at tag `threejs-backup-1203`.
+
+## Current build (Dec 17)
+Godot 4.7.2 export of `ashmore-hollow-godot` branch `sims-life-farm-1217` (on top of `ashmore-fixes-1215`): Sims Life farming fixes (FARM travel button, farm box no longer overlaps the goals panel, two-tap plot placement on touch, Village NPC Kit plant/water/harvest animations retargeted onto the Sims), phone UI scaling (readable text, nothing under the joystick or button wheel), a "Back to <Sim>" camera button, and quick-tap-only "walk here" on touch. The page now unlocks sound on the first tap (or a TAP TO PLAY button when loading ends) so the cold open has sound.
+
