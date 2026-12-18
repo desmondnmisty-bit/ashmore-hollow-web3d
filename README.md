@@ -14,3 +14,4 @@ Godot 4.7.2 export of `ashmore-hollow-godot` branch `sims-life-farm-1217` (on to
 - Dec 17 (later): "Back to <Sim>" button hardened: fires on press, can't be swallowed by the phone controls, zooms back in if you zoomed far out, and drops a pink arrow + name tag over your Sim for a few seconds (visible through roofs). Desktop shortcut: H or Home.
 
 - Dec 17 (evening): town filled in. 88 extra houses and shops line the streets and footpaths and 39 more market carts fill the plaza and sidewalks, all re-using the Tripo building models already in the game (no bigger download). 5 more vehicles drive the ring road (2 cars, 3 horse carts) and 5 more are parked. The ring-road traffic now uses the real south road instead of cutting across the grass.
+- Dec 17 (night): shower in Flower's bathroom (Take a Shower), and her TV, a rug and an armchair in the living room.
