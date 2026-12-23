@@ -94,7 +94,49 @@ body {
 	color: #f2e6dc; font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif; font-size: 1rem;
 	text-shadow: 0 1px 3px #000; padding: 0 1rem;
 }
-		</style>
+	
+/* Misty's custom loading screen (2026-12-22): clean art + live glowing fill inside the carved bar.
+   The 2096x1184 art is fitted (contain, never cropped) into the area above the fiction footer. */
+#status { background-color: #000; z-index: 3; }
+#ah-load {
+	position: relative; flex: none;
+	width: min(100vw, calc((100vh - var(--ah-footer-h, 24px)) * 1.7702703));
+	aspect-ratio: 2096 / 1184;
+	container-type: size;
+}
+#ah-load #status-splash {
+	position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+	object-fit: contain; pointer-events: none; display: block;
+}
+/* Inner dark-navy cavity of the carved bar, measured with PIL: x 482..1616, y 938..1009 */
+#ah-bar {
+	position: absolute; left: 23.00%; top: 79.22%; width: 54.10%; height: 6.00%;
+	border-radius: 1.2cqw; overflow: hidden; pointer-events: none;
+}
+#ah-fill {
+	position: absolute; left: 0.35cqw; top: 0.35cqw; bottom: 0.35cqw; width: 0%;
+	max-width: calc(100% - 0.7cqw);
+	border-radius: 1cqw;
+	background: linear-gradient(90deg, #ffd1dc 0%, #ffa87a 55%, #ff7a45 100%);
+	box-shadow: 0 0 1.2cqw 0.25cqw rgba(255, 150, 100, 0.75), inset 0 0.25cqw 0.5cqw rgba(255, 255, 255, 0.45);
+	transition: width 0.15s linear;
+}
+#ah-load #status-text {
+	position: absolute; inset: 0; left: 0; right: 0; bottom: 0; padding: 0 3.5% 0 0;
+	display: flex; align-items: center; justify-content: flex-end; text-align: right;
+	font-family: Georgia, 'Times New Roman', serif; font-weight: 700;
+	font-size: 3.1cqw; line-height: 1; color: #ffd9a8;
+	text-shadow: 0 0 0.6cqw rgba(255, 170, 110, 0.85), 0 0.12cqw 0.25cqw #000;
+	white-space: nowrap; pointer-events: none;
+}
+#ah-play {
+	position: absolute; left: 50%; top: 82.22%; transform: translate(-50%, -50%);
+	z-index: 6; margin: 0 !important; pointer-events: auto !important; cursor: pointer;
+	font-size: clamp(14px, 2.6cqw, 30px) !important; padding: 0.6em 1.6em !important;
+	box-shadow: 0 0 18px 4px rgba(255, 150, 190, 0.55);
+}
+#status-notice { position: absolute; z-index: 7; }
+	</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -119,9 +161,14 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-text">Loading Ashmore Hollow…</div>
+			<div id="ah-load">
+				<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="loading_bg.webp" alt="Ashmore Hollow">
+				<div id="ah-bar">
+					<div id="ah-fill"></div>
+					<div id="status-text">Loading... 0%</div>
+				</div>
+			</div>
+			<progress id="status-progress" style="display:none"></progress>
 			<div id="status-notice"></div>
 		</div>
 
@@ -168,7 +215,7 @@ body {
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":137492544,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":142469976,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -190,7 +237,7 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusProgress.style.display = 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
@@ -257,7 +304,7 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		(async function () {
-			const PARTS = 2, TOTAL = 137492544, TRIES = 3;
+			const PARTS = 2, TOTAL = 142469976, TRIES = 3;
 			const statusText = document.getElementById('status-text');
 			const mb = (b) => (b / 1048576).toFixed(1);
 			let buf = new Uint8Array(TOTAL); let off = 0;
@@ -273,6 +320,18 @@ const engine = new Engine(GODOT_CONFIG);
 				statusText.textContent = 'Downloading ' + mb(cur) + ' / ' + mb(tot) + ' MB (' + Math.floor(cur * 100 / tot) + '%)' + (extra || '');
 			};
 			engine.config.onProgress = (c, t) => { if (t > 0) { wasmTot = t; } wasmCur = Math.min(c, wasmTot); show(); };
+			const ahFill = document.getElementById('ah-fill');
+			const ahPaint = (pct, label) => {
+				pct = Math.max(0, Math.min(100, pct));
+				if (ahFill) ahFill.style.width = 'calc((100% - 0.7cqw) * ' + (pct / 100).toFixed(4) + ')';
+				statusText.textContent = label;
+			};
+			show = () => {
+				const cur = off + wasmCur, tot = TOTAL + wasmTot;
+				statusProgress.max = tot; statusProgress.value = cur;
+				ahPaint(Math.floor(cur * 100 / tot), 'Loading... ' + Math.floor(cur * 100 / tot) + '%');
+			};
+			show();
 			show();
 			const initP = engine.init('index');
 			for (let p = 0; p < PARTS; p++) {
@@ -296,22 +355,22 @@ const engine = new Engine(GODOT_CONFIG);
 					}
 				}
 			}
-			wasmCur = wasmTot; show(); statusText.textContent = 'Starting the game…';
+			wasmCur = wasmTot; show(); ahPaint(100, 'Starting the game…');
 			await initP;
 			buf.toString = function () { return 'index.pck'; };
 			await engine.preloadFile(buf, 'index.pck');
 			buf = null;
 			if (!window.AH_SOUND.unlocked) {
 				// One tap first, so the cold open has sound.
-				statusText.textContent = 'Ready!';
+				ahPaint(100, 'Ready!');
 				const play = document.createElement('button');
 				play.id = 'ah-play';
 				play.textContent = 'TAP TO PLAY';
 				play.style.cssText = 'margin-top:14px;padding:16px 34px;font:700 20px/1 "Noto Sans",Arial,sans-serif;letter-spacing:.06em;color:#fff;background:#d4146e;border:2px solid #f3c6dc;border-radius:12px;cursor:pointer;pointer-events:auto;';
-				statusText.parentNode.insertBefore(play, statusText.nextSibling);
+				document.getElementById('ah-load').appendChild(play);
 				await window.AH_SOUND.wait();
 				play.remove();
-				statusText.textContent = 'Starting the game…';
+				ahPaint(100, 'Starting the game…');
 			}
 			await engine.start({ args: ['--main-pack', 'index.pck'] });
 			setStatusMode('hidden');
