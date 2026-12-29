@@ -215,7 +215,7 @@ body {
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":159016228,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":159017956,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -304,7 +304,7 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		(async function () {
-			const PARTS = 2, TOTAL = 159016228, TRIES = 3;
+			const PARTS = 2, TOTAL = 159017956, TRIES = 3;
 			const statusText = document.getElementById('status-text');
 			const mb = (b) => (b / 1048576).toFixed(1);
 			let buf = new Uint8Array(TOTAL); let off = 0;
@@ -374,6 +374,10 @@ const engine = new Engine(GODOT_CONFIG);
 			}
 			await engine.start({ args: ['--main-pack', 'index.pck'] });
 			setStatusMode('hidden');
+			// The game shows the fiction notice on its own title screen. The page footer stays on the loading
+			// screen only: over the running game it pushed the picture down and hid the top and bottom buttons.
+			const ahFoot = document.getElementById('ah-fiction-footer');
+			if (ahFoot) { ahFoot.style.display = 'none'; window.__ahFooterH = 0; window.dispatchEvent(new Event('resize')); }
 		})().catch(displayFailureNotice);
 	}
 }());
